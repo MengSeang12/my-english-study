@@ -66,6 +66,7 @@
   let flashcardIndex = 0;
   let flashcardFlipped = false;
   let activeSpeechResult = {};
+  let verbSearchQuery = "";
 
   function saveState() {
     try {
@@ -219,11 +220,12 @@
     const unit = getCurrentUnit();
 
     const titles = {
-      home: ["Today's Study", "English-only study from Beginner (A1) to Intermediate (B1)"],
+      home: ["Today's Study", "Complete English-only study from Beginner (A1) to Advanced (C1)"],
       unit: [`Unit ${unit.number}: ${unit.title}`, `${unit.levelLabel} • ${unit.subtitle}`],
       flashcards: ["Word Flashcards", "Click a card to see the meaning and listen"],
+      reference: ["Tenses & Verbs Reference", "All 12 English tenses, 54 irregular verbs, and question words"],
       notebook: ["My Personal Notebook", "Save your own English words and practice sentences"],
-      book: ["My Study Book", "Read all 18 units like a book or print/save as PDF"]
+      book: ["My Complete Study Book", "Read all 26 units (A1–C1) & reference charts, or print as PDF"]
     };
     const [t, s] = titles[state.activeView] || titles.home;
     if (titleEl) titleEl.textContent = t;
@@ -321,7 +323,7 @@
       </div>
 
       <h2 class="section-heading">
-        <span>All ${DATA.units.length} Units (Beginner to Intermediate)</span>
+        <span>All ${DATA.units.length} Units (Beginner A1 to Advanced C1)</span>
         <button type="button" class="btn btn-secondary btn-sm" data-action="go-view" data-view="book">📖 Open Full Book View</button>
       </h2>
       ${renderLevelPills()}
@@ -720,7 +722,9 @@
       `<option value="review"${flashcardFilter === "review" ? " selected" : ""}>Words to Review (${reviewCount})</option>`,
       `<option value="level:beginner"${flashcardFilter === "level:beginner" ? " selected" : ""}>Level 1: Beginner A1</option>`,
       `<option value="level:elementary"${flashcardFilter === "level:elementary" ? " selected" : ""}>Level 2: Elementary A2</option>`,
-      `<option value="level:intermediate"${flashcardFilter === "level:intermediate" ? " selected" : ""}>Level 3: Intermediate B1</option>`
+      `<option value="level:intermediate"${flashcardFilter === "level:intermediate" ? " selected" : ""}>Level 3: Intermediate B1</option>`,
+      `<option value="level:upper-intermediate"${flashcardFilter === "level:upper-intermediate" ? " selected" : ""}>Level 4: Upper-Int B2</option>`,
+      `<option value="level:advanced"${flashcardFilter === "level:advanced" ? " selected" : ""}>Level 5: Advanced C1</option>`
     ].concat(
       DATA.units.map(
         (u) => `<option value="${escapeHtml(u.id)}"${flashcardFilter === u.id ? " selected" : ""}>Unit ${u.number}: ${escapeHtml(u.title)}</option>`
@@ -837,6 +841,127 @@
     `;
   }
 
+  function buildIrregularVerbRows(query) {
+    const ref = DATA.reference || {};
+    const verbs = ref.irregularVerbs || [];
+    const q = (query || "").trim().toLowerCase();
+    const matched = q
+      ? verbs.filter(
+          (v) =>
+            v.base.toLowerCase().includes(q) ||
+            v.past.toLowerCase().includes(q) ||
+            v.participle.toLowerCase().includes(q)
+        )
+      : verbs;
+
+    if (!matched.length) {
+      return `<tr><td colspan="4" style="text-align:center;color:var(--text-muted)">No verbs match "${escapeHtml(query)}".</td></tr>`;
+    }
+    return matched
+      .map(
+        (v) => `
+        <tr>
+          <td><strong>${escapeHtml(v.base)}</strong></td>
+          <td>${escapeHtml(v.past)}</td>
+          <td>${escapeHtml(v.participle)}</td>
+          <td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>${escapeHtml(v.example)}</span>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${v.base}, ${v.past}, ${v.participle}. ${v.example}`)}">🔊</button>
+            </div>
+          </td>
+        </tr>
+      `
+      )
+      .join("");
+  }
+
+  function renderReference() {
+    const ref = DATA.reference || {};
+    const tensesHtml = (ref.tenses || [])
+      .map(
+        (t) => `
+        <tr>
+          <td>
+            <strong>${escapeHtml(t.name)}</strong><br />
+            <span class="unit-badge">${escapeHtml(t.level)}</span>
+          </td>
+          <td>${escapeHtml(t.use)}<br /><small style="color:var(--text-muted)">Signals: ${escapeHtml(t.signals)}</small></td>
+          <td><code>${escapeHtml(t.formula)}</code></td>
+          <td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>${escapeHtml(t.example)}</span>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(t.example)}">🔊</button>
+            </div>
+          </td>
+        </tr>
+      `
+      )
+      .join("");
+
+    const questionsHtml = (ref.questionWords || [])
+      .map(
+        (qw) => `
+        <tr>
+          <td><strong>${escapeHtml(qw.word)}</strong></td>
+          <td>${escapeHtml(qw.meaning)}</td>
+          <td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>${escapeHtml(qw.example)}</span>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(qw.example)}">🔊</button>
+            </div>
+          </td>
+        </tr>
+      `
+      )
+      .join("");
+
+    return `
+      <div class="card">
+        <h2 style="margin-top:0">1. All 12 English Tenses Chart</h2>
+        <p style="margin-top:0;color:var(--text-muted)">Use this chart anytime you want to compare Present, Past, and Future forms.</p>
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr><th>Tense</th><th>When to Use</th><th>Formula</th><th>Example</th></tr>
+            </thead>
+            <tbody>${tensesHtml}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <h2 style="margin:0">2. ${(ref.irregularVerbs || []).length} Essential Irregular Verbs</h2>
+            <p style="margin:4px 0 0;color:var(--text-muted)">Type a verb to search, or click Listen to hear all three forms.</p>
+          </div>
+          <input id="verbSearchInput" class="ref-search-input" type="search" value="${escapeHtml(verbSearchQuery)}" placeholder="Search verb (e.g. go, went, write)..." />
+        </div>
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr><th>Base (1st)</th><th>Past Simple (2nd)</th><th>Past Participle (3rd)</th><th>Example Sentence</th></tr>
+            </thead>
+            <tbody id="verbTableBody">${buildIrregularVerbRows(verbSearchQuery)}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">3. Question Words Guide</h2>
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr><th>Question Word</th><th>Use</th><th>Example</th></tr>
+            </thead>
+            <tbody>${questionsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
   function renderBook() {
     const chaptersHtml = getLevelUnits()
       .map((u) => {
@@ -906,6 +1031,32 @@
       </div>
       <div class="no-print">${renderLevelPills()}</div>
       ${chaptersHtml}
+      <article class="book-chapter" id="book-reference">
+        <span class="unit-badge">Appendix • A1–C1</span>
+        <h2 style="margin-top:8px">Complete Reference: 12 Tenses &amp; Irregular Verbs</h2>
+        <h3>All 12 English Tenses</h3>
+        <table class="book-word-table">
+          <thead><tr><th>Tense</th><th>Use</th><th>Formula</th><th>Example</th></tr></thead>
+          <tbody>
+            ${((DATA.reference && DATA.reference.tenses) || [])
+              .map(
+                (t) => `<tr><td><strong>${escapeHtml(t.name)}</strong> (${escapeHtml(t.level)})</td><td>${escapeHtml(t.use)}</td><td>${escapeHtml(t.formula)}</td><td>${escapeHtml(t.example)}</td></tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+        <h3>54 Essential Irregular Verbs</h3>
+        <table class="book-word-table">
+          <thead><tr><th>Base</th><th>Past</th><th>Past Participle</th><th>Example</th></tr></thead>
+          <tbody>
+            ${((DATA.reference && DATA.reference.irregularVerbs) || [])
+              .map(
+                (v) => `<tr><td><strong>${escapeHtml(v.base)}</strong></td><td>${escapeHtml(v.past)}</td><td>${escapeHtml(v.participle)}</td><td>${escapeHtml(v.example)}</td></tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </article>
     `;
   }
 
@@ -917,6 +1068,7 @@
     if (state.activeView === "home") main.innerHTML = renderHome();
     else if (state.activeView === "unit") main.innerHTML = renderUnit();
     else if (state.activeView === "flashcards") main.innerHTML = renderFlashcards();
+    else if (state.activeView === "reference") main.innerHTML = renderReference();
     else if (state.activeView === "notebook") main.innerHTML = renderNotebook();
     else if (state.activeView === "book") main.innerHTML = renderBook();
   }
@@ -1148,6 +1300,14 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "print-book") {
         window.print();
+      }
+    });
+
+    main.addEventListener("input", (e) => {
+      if (e.target.id === "verbSearchInput") {
+        verbSearchQuery = e.target.value;
+        const tbody = document.getElementById("verbTableBody");
+        if (tbody) tbody.innerHTML = buildIrregularVerbRows(verbSearchQuery);
       }
     });
 

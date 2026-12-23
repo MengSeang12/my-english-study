@@ -1,10 +1,12 @@
 window.STUDY_DATA = {
   appTitle: "My English Study",
   levels: [
-    { id: "all", label: "All Units (1–18)" },
+    { id: "all", label: "All Units (1–26)" },
     { id: "beginner", label: "Beginner A1 (1–10)" },
     { id: "elementary", label: "Elementary A2 (11–14)" },
-    { id: "intermediate", label: "Intermediate B1 (15–18)" }
+    { id: "intermediate", label: "Intermediate B1 (15–18)" },
+    { id: "upper-intermediate", label: "Upper-Int B2 (19–22)" },
+    { id: "advanced", label: "Advanced C1 (23–26)" }
   ],
   dailySteps: [
     {
@@ -28,5 +30,10 @@ window.STUDY_DATA = {
       description: "Repeat the dialogue slowly, then say your own sentence."
     }
   ],
-  units: [].concat(window.STUDY_UNITS_PART1 || [], window.STUDY_UNITS_PART2 || [])
+  units: [].concat(
+    window.STUDY_UNITS_PART1 || [],
+    window.STUDY_UNITS_PART2 || [],
+    window.STUDY_UNITS_PART3 || []
+  ),
+  reference: window.STUDY_REFERENCE_DATA || { tenses: [], irregularVerbs: [], questionWords: [] }
 };

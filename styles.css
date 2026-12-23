@@ -704,6 +704,42 @@ textarea {
   color: var(--text-muted);
 }
 
+/* Reference Tables (Tenses, Irregular Verbs, Question Words) */
+.ref-table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.ref-table th,
+.ref-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ref-table th {
+  background: var(--bg);
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.ref-search-input {
+  width: 100%;
+  max-width: 340px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
 .unit-banner {
   background: var(--surface);
   border: 1px solid var(--border);

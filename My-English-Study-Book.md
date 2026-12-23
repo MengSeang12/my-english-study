@@ -1,4 +1,4 @@
-# My English Study Book (Beginner A1 to Intermediate B1 — English Only)
+# My English Study Book (Complete A1 to C1 — English Only)
 
 > **For Personal Self-Study** • Study 15–20 minutes a day, speak every example out loud, and check your answers in the Answer Key at the back of the book.
 
@@ -27,7 +27,16 @@
 - **Unit 16 (Intermediate (B1)):** Opinions, Reasons & Connected Stories
 - **Unit 17 (Intermediate (B1)):** Real Possibilities & Dreams
 - **Unit 18 (Intermediate (B1)):** Natural Everyday English & Idioms
-- **Answer Key (Units 1–18)**
+- **Unit 19 (Upper-Intermediate (B2)):** Passive Voice & Explaining Processes
+- **Unit 20 (Upper-Intermediate (B2)):** Modals of Deduction & Past Regrets
+- **Unit 21 (Upper-Intermediate (B2)):** Reported Speech & Polite Indirect Questions
+- **Unit 22 (Upper-Intermediate (B2)):** Debate, Cause & Effect & Nuance
+- **Unit 23 (Advanced (C1)):** Academic & Professional Precision
+- **Unit 24 (Advanced (C1)):** Mixed Conditionals & Emphasis
+- **Unit 25 (Advanced (C1)):** Tone, Diplomacy & Persuasion
+- **Unit 26 (Advanced (C1)):** Idiomatic Fluency & Public Speaking
+- **Complete Reference (12 Tenses, 54 Irregular Verbs, Question Words)**
+- **Answer Key (Units 1–26)**
 
 ---
 
@@ -1934,7 +1943,918 @@ By the way, whenever a new English phrase seems tricky, ask 'What does that mean
 
 ---
 
-# Answer Key
+# Upper-Intermediate (B2)
+
+## Unit 19: Passive Voice & Explaining Processes
+
+**Level:** Upper-Intermediate (B2)  
+**Goal:** Use the passive voice (is made / was built / has been updated) naturally.  
+**Estimated Time:** ~20 minutes
+
+### 1. Key Words
+
+| Word | Part | Simple Meaning | Example Sentence | Tip |
+| :--- | :--- | :--- | :--- | :--- |
+| **produce** | verb | to make or grow something, especially in large amounts | Most of this tea is produced in small mountain farms. | Noun: product / production. |
+| **deliver** | verb | to bring a package, letter, or order to someone's place | The books were delivered early this morning. | Noun: delivery. |
+| **design** | verb / noun | to plan how something looks or works before making it | This app was designed for calm daily study. | Person: designer. |
+| **repair** | verb / noun | to fix something broken | The bridge is being repaired this week. | Similar to 'fix', slightly more formal. |
+| **announce** | verb | to tell people important news officially | The new schedule was announced yesterday. | Noun: announcement. |
+| **process** | noun | a series of steps done to achieve a result | Learning a language is a gradual process. | Say: 'step-by-step process'. |
+| **require** | verb | to need something as a rule or condition | This form is required before check-in. | More formal than 'need'. |
+| **automatically** | adverb | happening by itself without manual action | Your notes are saved automatically in the browser. | Adjective: automatic. |
+
+### 2. Grammar: The Passive Voice (be + Past Participle)
+
+Use the passive when the action or object matters more than who did it, or when the person is unknown.
+
+#### Present, Past & Present Perfect Passive
+Always keep 'be' in the right tense (is/are, was/were, has been/have been) followed by the 3rd verb form (done, made, built).
+
+**Pattern:** `Present: is/are + 3rd form  •  Past: was/were + 3rd form  •  Perfect: has/have been + 3rd form`
+
+- English is spoken in dozens of countries.
+- This library was built over a hundred years ago.
+- All eighteen lessons have been updated for you.
+
+#### Using 'by' Only When Important
+Leave out 'by someone' when it is obvious or unknown. Add 'by' only if the doer is useful information.
+
+**Pattern:** `The book was written by Maya.  |  My bike was stolen! (unknown person)`
+
+- The coffee beans are roasted fresh every morning.
+- The song was written by a local artist.
+
+**Common Mistakes to Avoid:**
+- ~~The email was send yesterday.~~ -> **The email was sent yesterday.** (Always use the 3rd verb form ('sent'), not the base form.)
+- ~~This website created in 2026.~~ -> **This website was created in 2026.** (A website cannot create itself—include 'was' for the passive voice.)
+
+### 3. Reading Story: How Paper Books Are Made
+
+Have you ever wondered how a printed study book reaches your desk?  
+First, every chapter is written, checked carefully for clear grammar, and arranged on clean pages.  
+Next, large rolls of paper are fed into high-speed printing machines where thousands of pages are printed in minutes.  
+The printed sheets are folded, trimmed smoothly, and glued or sewn together inside a sturdy cover.  
+Finally, finished boxes are packed and delivered to bookstores and libraries around the world.  
+
+**Check Your Reading:**
+1. What happens before pages are printed?
+   - A) Boxes are delivered
+   - B) Every chapter is written and checked
+   - C) Covers are sewn on
+2. Why does the passage use passive verbs like 'are folded' and 'are packed'?
+   - A) Because the process steps matter more than individual workers
+   - B) Because it is about tomorrow
+   - C) Because it is a question
+
+### 4. Speaking Practice: Checking on an Order
+
+*Asking customer support about a book delivery.*
+
+- **Agent:** Hello! How can I help you today?
+- **You:** Hi! I ordered an English workbook on Monday. Has it been shipped yet?
+- **Agent:** Let me check. Yes, your package was packed yesterday and sent out this morning.
+- **You:** Great! When is it expected to arrive?
+- **Agent:** Usually local orders are delivered within two business days.
+- **You:** Thank you! Will a message be sent when it arrives?
+
+**Say This Out Loud About Yourself:**
+- In my country, ________ is grown or made locally.
+- My favorite building or park was built ________ years ago.
+
+### 5. Unit 19 Quiz
+
+1. Complete: 'These notebooks _____ made from recycled paper.'
+   - A) is
+   - B) are
+   - C) was
+2. Complete: 'The museum _____ opened in 1998.'
+   - A) was
+   - B) were
+   - C) has
+3. Complete: 'The classroom has already _____ cleaned.'
+   - A) be
+   - B) been
+   - C) being
+4. Choose the correct passive sentence:
+   - A) My phone fixed yesterday.
+   - B) My phone was fixed yesterday.
+   - C) My phone was fix yesterday.
+5. Which word means 'happening by itself without manual steps'?
+   - A) automatically
+   - B) require
+   - C) process
+
+---
+
+## Unit 20: Modals of Deduction & Past Regrets
+
+**Level:** Upper-Intermediate (B2)  
+**Goal:** Use must / might / can't (be or have done) and should have for reflection.  
+**Estimated Time:** ~20 minutes
+
+### 1. Key Words
+
+| Word | Part | Simple Meaning | Example Sentence | Tip |
+| :--- | :--- | :--- | :--- | :--- |
+| **regret** | verb / noun | to feel sorry about something you did or didn't do | I don't regret taking extra time to practice. | Say: 'regret + verb-ing'. |
+| **obvious** | adjective | very easy to see or understand | It is obvious that you studied hard. | Adverb: obviously. |
+| **clue** | noun | a small piece of information that helps solve a mystery | Look at the context clues in the sentence. | Useful reading strategy! |
+| **assume** | verb | to think something is true without full proof | Don't assume everyone knows that rule. | Noun: assumption. |
+| **exhausted** | adjective | extremely tired after hard effort | He walked ten miles, so he must be exhausted. | Stronger than 'very tired'. |
+| **unlikely** | adjective | probably will not happen or is probably not true | It is unlikely to snow in July here. | Opposite: likely. |
+| **notice** | verb | to see or become aware of something | Did you notice the lights were off? | Also a noun: 'a notice on the door'. |
+| **reflect** | verb | to think calmly and carefully about past events | Take five minutes to reflect on what you learned. | Say: 'reflect on something'. |
+
+### 2. Grammar: Guessing with Certainty & 'Should Have'
+
+Show how sure you are about a situation now or in the past, or say what would have been wiser earlier.
+
+#### Must, Might / Could, and Can't (How Sure Are You?)
+Use 'must' when you are 95% sure it is true. Use 'might / could' for 50% maybe. Use 'can't' when it is impossible!
+
+**Pattern:** `Now: must/might/can't + base verb  |  Past: must/might/can't + have + 3rd form`
+
+- Her umbrella is dripping—it must be raining outside.
+- He isn't answering; he might be in a meeting.
+- They can't have finished already—it started five minutes ago!
+
+#### Should Have + 3rd Form (Advice About the Past)
+Use 'should have' (or 'shouldn't have') to talk about a past mistake or missed chance.
+
+**Pattern:** `Subject + should have / shouldn't have + 3rd form`
+
+- I should have brought a jacket—it got chilly!
+- We shouldn't have stayed up so late before work.
+
+**Common Mistakes to Avoid:**
+- ~~He didn't eat lunch; he mustn't be hungry.~~ -> **He ate two big pizzas; he can't be hungry!** (For logical impossibility ('impossible that it's true'), use 'can't', not 'mustn't'.)
+- ~~I should studied more.~~ -> **I should have studied more.** (For past missed actions, always include 'have': 'should have + 3rd form'.)
+
+### 3. Reading Story: The Locked Café Mystery
+
+When Mia and Sam arrived at their favorite corner café at 8:00 a.m., the door was locked and all the lights were off.  
+'That's strange,' Mia said. 'It can't be closed for good—the tables inside are all set cleanly.'  
+'Look at the sign on the window,' Sam pointed out. 'Maybe the owner went to the market, or they might have changed their opening hours to nine.'  
+Just then, a neighbor walked past and smiled. 'Oh, they moved their morning opening to 8:30 this week!'  
+'Ah! I should have checked their page before walking over,' Mia laughed. 'Let's take a short walk in the park first.'  
+
+**Check Your Reading:**
+1. Why did Mia say 'It can't be closed for good'?
+   - A) Because the door was open
+   - B) Because the tables inside were set cleanly
+   - C) Because music was playing
+2. What did Mia wish she had done earlier?
+   - A) Checked their page before walking over
+   - B) Called a taxi
+   - C) Made coffee at home
+
+### 4. Speaking Practice: Making Guesses & Reflecting
+
+*Two coworkers arrive at a quiet office.*
+
+- **Leo:** Where is everyone? The parking lot is almost empty.
+- **You:** They might be at the main building for the morning workshop.
+- **Leo:** Oh, you're right! Look—nobody's bag is here, so they must have left early.
+- **You:** Wait—I should have checked my email before driving in!
+- **Leo:** It can't have started long ago. We can walk over in five minutes.
+- **You:** Good idea. Next time, I'll check the calendar the night before.
+
+**Say This Out Loud About Yourself:**
+- When someone yawns all morning, they must ________.
+- One thing I should have done earlier this week is ________.
+
+### 5. Unit 20 Quiz
+
+1. Complete: 'Look at all the snow on her coat. It _____ be freezing outside!'
+   - A) must
+   - B) can't
+   - C) should
+2. Complete: 'That _____ be Leo's car—he sold it last month!'
+   - A) must
+   - B) can't
+   - C) might
+3. Complete: 'We missed the bus. We _____ left five minutes earlier.'
+   - A) should
+   - B) should have
+   - C) must
+4. Complete: 'I'm not sure where my keys are. I _____ left them in the kitchen.'
+   - A) might have
+   - B) can't have
+   - C) mustn't have
+5. Which word means 'extremely tired'?
+   - A) obvious
+   - B) exhausted
+   - C) unlikely
+
+---
+
+## Unit 21: Reported Speech & Polite Indirect Questions
+
+**Level:** Upper-Intermediate (B2)  
+**Goal:** Report statements cleanly and use indirect questions like 'Do you know where...?'  
+**Estimated Time:** ~20 minutes
+
+### 1. Key Words
+
+| Word | Part | Simple Meaning | Example Sentence | Tip |
+| :--- | :--- | :--- | :--- | :--- |
+| **mention** | verb | to speak about something briefly without giving many details | She mentioned that the meeting moved to Friday. | Say: 'mention that...' (never 'mention me'). |
+| **explain** | verb | to make an idea clear so someone understands | He explained how the bus card works. | Say: 'explain something to someone' (never 'explain me'). |
+| **promise** | verb / noun | to say for sure that you will do something | They promised to send the notes tonight. | Say: 'promise to do' or 'keep a promise'. |
+| **remind** | verb | to help someone remember something | Could you remind me to call the bank? | Remind someone (about something / to do something). |
+| **wonder** | verb | to think curiously or ask politely | I was wondering if you have a minute to chat. | 'I was wondering if...' is very polite. |
+| **details** | noun (plural) | small specific pieces of information | She shared all the details of the trip. | Ask: 'Could you give me a few more details?' |
+| **accurate** | adjective | completely true and free of mistakes | Make sure the address on the form is accurate. | Opposite: inaccurate. |
+| **clarify** | verb | to make a confusing statement clearer | Let me clarify what I meant earlier. | Noun: clarification. |
+
+### 2. Grammar: Reported Speech & Indirect Questions
+
+Share what another person said without quoting word-for-word, and soften direct questions.
+
+#### Reported Speech: Stepping Tenses Back One Step
+When reporting past speech ('She said...'), present verbs usually shift back (am → was, can → could, will → would). Notice: 'tell someone' needs a person; 'say' does not!
+
+**Pattern:** `Direct: 'I am busy.' → Reported: She said (that) she was busy. / She told me she was busy.`
+
+- Tom said he worked near the station.
+- Maya told me she would call at six.
+- The guide reminded us to keep our tickets.
+
+#### Polite Indirect Questions (Normal Word Order!)
+After 'Could you tell me...' or 'Do you know...', use normal statement word order (subject before verb), NOT question order!
+
+**Pattern:** `Where IS the exit? → Could you tell me where the exit IS?`
+
+- Do you know what time the library closes?
+- Could you tell me if this bus goes downtown?
+- I was wondering how long the course takes.
+
+**Common Mistakes to Avoid:**
+- ~~She said me that she was tired.~~ -> **She told me that she was tired.** (Use 'told + person' or 'said (that)'—never 'said me'.)
+- ~~Could you tell me where is the bank?~~ -> **Could you tell me where the bank is?** (Indirect questions use normal word order ('the bank is', not 'is the bank').)
+
+### 3. Reading Story: The Helpful Neighbor's Message
+
+When Ben got home from work, his neighbor left a short note on his mailbox.  
+She wrote that a delivery driver had stopped by at two o'clock, and she offered to hold the package safely inside.  
+She also mentioned that she would be home until nine in the evening.  
+Ben knocked gently on her door and said, 'I was wondering if I could pick up my box now.'  
+His neighbor smiled, handed it over, and reminded him that the street was being cleaned early tomorrow morning.  
+
+**Check Your Reading:**
+1. What did Ben's neighbor offer to do at two o'clock?
+   - A) Clean the street
+   - B) Hold his package safely inside
+   - C) Drive to the post office
+2. What did she remind Ben about tomorrow morning?
+   - A) The street was being cleaned early
+   - B) A package would arrive
+   - C) Her door would be locked
+
+### 4. Speaking Practice: Asking Softly & Passing On Messages
+
+*Asking for help at a train information desk.*
+
+- **You:** Excuse me, I was wondering if you could tell me which platform goes to Oxford.
+- **Staff:** Sure! Platform 3. The next train leaves in twelve minutes.
+- **You:** Thank you. Do you know if I need to change trains along the way?
+- **Staff:** No, it's direct! My manager just mentioned that the line is running smoothly today.
+- **You:** That's great news. Could you remind me how long the ride takes?
+- **Staff:** About fifty minutes. Have a pleasant trip!
+
+**Say This Out Loud About Yourself:**
+- Could you tell me where ________ is?
+- My friend told me yesterday that ________.
+
+### 5. Unit 21 Quiz
+
+1. Choose the right sentence:
+   - A) He said me he was hungry.
+   - B) He told me he was hungry.
+   - C) He told that he was hungry.
+2. Complete politely: 'Do you know what time _____?'
+   - A) does the shop close
+   - B) closes the shop
+   - C) the shop closes
+3. Direct: 'I will help you.' → Reported: 'She promised she _____ help me.'
+   - A) will
+   - B) would
+   - C) can
+4. Choose the correct phrase:
+   - A) Please explain me this rule.
+   - B) Please explain this rule to me.
+   - C) Please explain to me this rule's.
+5. Which word means 'free of mistakes; completely true'?
+   - A) accurate
+   - B) wonder
+   - C) mention
+
+---
+
+## Unit 22: Debate, Cause & Effect & Nuance
+
+**Level:** Upper-Intermediate (B2)  
+**Goal:** Express contrast and causes clearly without sounding overly extreme.  
+**Estimated Time:** ~20 minutes
+
+### 1. Key Words
+
+| Word | Part | Simple Meaning | Example Sentence | Tip |
+| :--- | :--- | :--- | :--- | :--- |
+| **despite** | preposition | without being stopped by; even with | Despite the heavy rain, we had a wonderful trip. | Follow 'despite' with a noun or verb-ing (never 'despite of'). |
+| **due to** | preposition | because of (usually before a noun) | The game was delayed due to strong winds. | 'Due to' + noun = 'because of' + noun. |
+| **whereas** | connector | while on the other hand (comparing two facts) | I prefer mornings, whereas my sister studies best at night. | Great for balanced comparisons. |
+| **advantage** | noun | a good or helpful feature | Studying online has the advantage of saving travel time. | Opposite: disadvantage. |
+| **tend to** | verb phrase | usually do or happen most of the time | People tend to remember words they use in real sentences. | Softens generalizations politely. |
+| **balance** | noun / verb | a healthy, fair mix between different parts | It helps to balance reading, listening, and speaking. | Collocation: 'work-life balance'. |
+| **impact** | noun / verb | a strong effect or influence on something | Daily reading has a positive impact on vocabulary. | Say: 'have an impact on...'. |
+| **perspective** | noun | a particular way of thinking about or seeing a situation | Hearing another perspective helps us learn. | Synonym: point of view. |
+
+### 2. Grammar: Despite / In Spite Of vs. Although & Softening Claims
+
+Use advanced contrast and cause structures accurately and speak with balanced, thoughtful tone.
+
+#### Despite / In Spite Of (+ Noun/-ing) vs. Although (+ Clause)
+After 'although', use Subject + Verb. After 'despite' or 'in spite of', use a noun, 'the fact that', or verb-ing.
+
+**Pattern:** `Although + Subject + Verb  |  Despite + Noun / Verb-ing`
+
+- Although the article was long, I understood the main idea.
+- Despite the length of the article, I understood the main idea.
+- In spite of feeling nervous, she spoke clearly.
+
+#### Hedging: Sounding Fair Instead of Extreme
+Avoid 'always' or 'everybody' in discussions. Use 'tend to', 'often', or 'it seems that' to sound fair and mature.
+
+**Pattern:** `Short daily habits tend to work better than rare marathon sessions.`
+
+- Morning study tends to feel fresher for many learners.
+- This change seems likely to help commuters.
+
+**Common Mistakes to Avoid:**
+- ~~Despite of the traffic, we arrived early.~~ -> **Despite the traffic, we arrived early.** (Say 'despite' (no 'of') OR 'in spite of' (three words).)
+- ~~Due to it rained, we stayed inside.~~ -> **Due to the rain, we stayed inside.** ('Due to' must be followed by a noun ('the rain'), not a full clause.)
+
+### 3. Reading Story: Paper Books vs. Digital Screens
+
+Many readers debate whether printed books or digital screens are better for learning.  
+Printed books offer the advantage of fewer distractions, whereas digital tools allow instant audio playback and quick searches.  
+In addition, people tend to remember where a note sits on a physical page, which supports visual memory.  
+On the other hand, due to their light weight, phones and laptops make it easy to carry an entire library anywhere.  
+Despite these differences, both tools can have a strong impact when you balance reading with active speaking.  
+
+**Check Your Reading:**
+1. What advantage of printed books is mentioned in the article?
+   - A) Instant audio playback
+   - B) Fewer distractions and visual memory
+   - C) Carrying hundreds of books easily
+2. According to the last sentence, what matters most regardless of format?
+   - A) Buying expensive hardware
+   - B) Balancing reading with active speaking
+   - C) Only reading late at night
+
+### 4. Speaking Practice: Discussing Pros and Cons
+
+*Talking with a friend about working from home vs. an office.*
+
+- **Alex:** Do you prefer working from home or going into an office?
+- **You:** Working from home saves commute time; whereas in an office, it's easier to ask quick questions.
+- **Alex:** True! Despite having a quiet desk at home, I sometimes miss chatting with colleagues.
+- **You:** Same here. People tend to feel more connected when they meet in person a couple of days a week.
+- **Alex:** Yes, a hybrid schedule seems to give the best balance.
+- **You:** I agree—from my perspective, two or three days in the office works great.
+
+**Say This Out Loud About Yourself:**
+- Despite ________, I still enjoy ________.
+- From my perspective, the main advantage of ________ is ________.
+
+### 5. Unit 22 Quiz
+
+1. Choose the right sentence:
+   - A) Despite of being tired, he kept reading.
+   - B) Despite being tired, he kept reading.
+   - C) Despite he was tired, he kept reading.
+2. Complete: 'The train was late _____ a signal problem.'
+   - A) due to
+   - B) although
+   - C) whereas
+3. Complete: 'I love quiet towns, _____ my brother prefers huge cities.'
+   - A) due to
+   - B) despite
+   - C) whereas
+4. Which phrase softens a statement so it sounds fair?
+   - A) tend to
+   - B) never ever
+   - C) 100% always
+5. Complete: 'Reading every day has a big impact _____ your vocabulary.'
+   - A) on
+   - B) at
+   - C) of
+
+---
+
+# Advanced (C1)
+
+## Unit 23: Academic & Professional Precision
+
+**Level:** Advanced (C1)  
+**Goal:** Use advanced transitions (furthermore, nevertheless, consequently) and precise verbs.  
+**Estimated Time:** ~22 minutes
+
+### 1. Key Words
+
+| Word | Part | Simple Meaning | Example Sentence | Tip |
+| :--- | :--- | :--- | :--- | :--- |
+| **nevertheless** | connector | in spite of that; however (formal) | The task was challenging; nevertheless, the team completed it on schedule. | Great formal alternative to 'however'. |
+| **consequently** | connector | as a result; therefore | Funding increased; consequently, the clinic expanded its hours. | Shows clear cause -> effect. |
+| **furthermore** | connector | in addition; adding a strong supporting point | The plan reduces cost; furthermore, it cuts waste in half. | More formal than 'also' or 'besides'. |
+| **significant** | adjective | large or important enough to notice | There has been significant progress in renewable energy. | Adverb: significantly. |
+| **demonstrate** | verb | to show clearly through proof or examples | The survey demonstrates how daily habits shape results. | More precise than 'show'. |
+| **concise** | adjective | giving clear information using few, well-chosen words | Good managers write concise, easy-to-read emails. | Opposite: wordy. |
+| **crucial** | adjective | extremely important for success | Consistent listening is crucial for natural pronunciation. | Collocation: 'play a crucial role'. |
+| **evaluate** | verb | to judge the quality, value, or results carefully | Let's evaluate both proposals before deciding. | Noun: evaluation. |
+
+### 2. Grammar: Cohesion & Concise Professional Style
+
+Remove unnecessary filler words and connect arguments cleanly with formal discourse markers.
+
+#### Punctuating Formal Transitions (; nevertheless, / . Consequently,)
+Words like 'nevertheless', 'consequently', and 'furthermore' are conjunctive adverbs—start a new sentence or use a semicolon before them, and a comma after.
+
+**Pattern:** `Sentence A; consequently, Sentence B.  |  Sentence A. Nevertheless, Sentence B.`
+
+- The report lacked recent data; consequently, the committee postponed the vote.
+- The proposal looks ambitious. Nevertheless, its timeline is realistic.
+
+#### Cutting Wordy Phrases for Clarity
+Strong C1 writing is clear and direct rather than padded with long empty phrases.
+
+**Pattern:** `at this point in time → now  |  in order to → to  |  due to the fact that → because`
+
+- Wordy: Due to the fact that time is short, let's summarize. → Clear: Because time is short, let's summarize.
+- Wordy: We made a decision to revise it. → Clear: We decided to revise it.
+
+**Common Mistakes to Avoid:**
+- ~~The budget grew, therefore we hired two designers.~~ -> **The budget grew; therefore, we hired two designers.** (Avoid joining two full sentences with only a comma before 'therefore'—use a semicolon or period.)
+- ~~In order to improve, we need to evaluate carefully the results.~~ -> **To improve, we need to evaluate the results carefully.** (Keep adverb 'carefully' after the object ('the results'), not between verb and object.)
+
+### 3. Reading Story: Why Clarity Beats Complexity
+
+Many writers assume that advanced English requires long, complicated sentences filled with rare vocabulary.  
+In reality, experienced editors evaluate writing by how quickly and accurately a reader grasps the main point.  
+Strong verbs and concise phrasing demonstrate clear thinking; furthermore, they respect the reader's time.  
+Technical topics occasionally require specialized terms; nevertheless, the surrounding structure should stay simple and direct.  
+Consequently, the clearest mark of mastery is making a complex idea feel effortless to understand.  
+
+**Check Your Reading:**
+1. How do experienced editors evaluate writing, according to the passage?
+   - A) By counting rare vocabulary words
+   - B) By how quickly and accurately a reader understands the point
+   - C) By sentence length
+2. What is described as 'the clearest mark of mastery'?
+   - A) Using ten transitions per paragraph
+   - B) Making a complex idea feel effortless to understand
+   - C) Avoiding all technical terms
+
+### 4. Speaking Practice: Presenting a Proposal Clearly
+
+*Summarizing a small project improvement in a team meeting.*
+
+- **Colleague:** How did the new onboarding guide perform last month?
+- **You:** The shorter checklists made a significant difference. New members finished setup twice as fast.
+- **Colleague:** Were there any drawbacks?
+- **You:** Two sections still needed clearer screenshots; nevertheless, overall feedback was very positive.
+- **Colleague:** Should we keep updating it quarterly?
+- **You:** Yes—furthermore, adding short video clips would be crucial for visual learners.
+
+**Say This Out Loud About Yourself:**
+- One crucial habit that demonstrated significant results for me is ________.
+- Although ________ takes effort; nevertheless, ________.
+
+### 5. Unit 23 Quiz
+
+1. Which sentence has correct punctuation?
+   - A) It rained; consequently, the event moved indoors.
+   - B) It rained, consequently the event moved indoors.
+   - C) It rained consequently, the event moved indoors.
+2. Which is the cleanest, most concise rewrite of 'due to the fact that we are ready'?
+   - A) because we are ready
+   - B) on account of the reason we are ready
+   - C) for the purpose that we are ready
+3. Which word means 'showing clearly through proof or examples'?
+   - A) demonstrate
+   - B) assume
+   - C) postpone
+4. Complete: 'Clear communication plays a _____ role in teamwork.'
+   - A) crucial
+   - B) concise
+   - C) wordy
+5. Complete: 'The plan is affordable; _____, it saves energy.'
+   - A) furthermore
+   - B) despite
+   - C) unless
+
+---
+
+## Unit 24: Mixed Conditionals & Emphasis
+
+**Level:** Advanced (C1)  
+**Goal:** Use mixed conditionals and negative inversion (Not only did..., Rarely have I...).  
+**Estimated Time:** ~22 minutes
+
+### 1. Key Words
+
+| Word | Part | Simple Meaning | Example Sentence | Tip |
+| :--- | :--- | :--- | :--- | :--- |
+| **rarely** | adverb | almost never; very infrequently | Rarely have I seen such dedication! | Starting a sentence with 'Rarely' flips verb order! |
+| **seldom** | adverb | not often; rarely (formal) | Seldom do we get a chance like this. | Same inversion pattern as 'rarely'. |
+| **outcome** | noun | the final result of an action or process | Early preparation changed the entire outcome. | Synonym: result. |
+| **transform** | verb | to change the form or nature of something completely | Consistent practice transformed her confidence. | Noun: transformation. |
+| **circumstance** | noun | a fact or condition around an event | Under no circumstances should you share your password. | Notice inversion after 'Under no circumstances'! |
+| **otherwise** | adverb | if not; in a different situation | Write down new phrases; otherwise, you might forget them. | Very handy conditional shortcut. |
+| **inevitable** | adjective | certain to happen and impossible to avoid | Making small mistakes early on is an inevitable part of learning. | Adverb: inevitably. |
+| **remarkably** | adverb | in a surprising and impressive way | Despite starting late, he progressed remarkably well. | Adjective: remarkable. |
+
+### 2. Grammar: Mixed Conditionals & Negative Inversion
+
+Master two hallmark C1 structures: linking past decisions to present reality, and adding dramatic emphasis.
+
+#### Mixed Conditionals (Past Action → Present Result)
+Use 3rd conditional in the 'if' clause (had + 3rd form) and 2nd conditional in the result (would + base verb ... now).
+
+**Pattern:** `If + had + 3rd form (past), ... would + base verb (now)`
+
+- If I had started studying five years ago, I would feel totally effortless today.
+- If she hadn't taken that train, she wouldn't be living in Edinburgh now.
+
+#### Negative Inversion for Emphasis
+When a negative/limiting adverb opens a sentence (Not only, Rarely, Never, Under no circumstances), flip the auxiliary verb before the subject just like a question!
+
+**Pattern:** `Not only + did/do/have + subject + verb, but ... also ...`
+
+- Not only did she finish the book, but she also wrote a summary.
+- Never have I felt more comfortable speaking English!
+- Under no circumstances should we ignore safety checks.
+
+**Common Mistakes to Avoid:**
+- ~~Not only he finished early, he also helped me.~~ -> **Not only did he finish early, but he also helped me.** (After 'Not only' at the start, invert with 'did': 'Not only did he finish...'.)
+- ~~If I studied harder last year, I would know it now.~~ -> **If I had studied harder last year, I would know it now.** (For an unreal past condition affecting now, use 'had + 3rd form' in the 'if' clause.)
+
+### 3. Reading Story: A Turning Point
+
+Five years ago, Daniel hesitated before signing up for a community storytelling night.  
+If he had stayed home that evening, he would probably still feel terrified of speaking in front of groups today.  
+Not only did he deliver a three-minute story without freezing, but he also met three lifelong friends afterward.  
+Rarely does a single evening transform someone's confidence so remarkably.  
+Looking back, Daniel knows that small mistakes are inevitable; otherwise, nobody would ever grow.  
+
+**Check Your Reading:**
+1. How would Daniel's present life be different if he had stayed home?
+   - A) He would probably still feel terrified of public speaking
+   - B) He would live in another country
+   - C) He would become a teacher
+2. Why did the author write 'Rarely does a single evening transform...'?
+   - A) To ask a question
+   - B) To emphasize how unusual and powerful that evening was
+   - C) To give a past instruction
+
+### 4. Speaking Practice: Reflecting on Turning Points
+
+*Sharing an important memory with a friend.*
+
+- **Friend:** You seem so relaxed when speaking English now! When did that shift happen?
+- **You:** Honestly, if I hadn't started keeping a daily notebook last year, I wouldn't remember half these phrases today.
+- **Friend:** Did keeping a notebook really change that much?
+- **You:** Yes! Not only did it build my vocabulary, but it also made grammar patterns click.
+- **Friend:** Rarely do I stick with a habit for a whole year.
+- **You:** Keep it to ten minutes a day; otherwise, it feels too heavy!
+
+**Say This Out Loud About Yourself:**
+- If I hadn't ________ in the past, I wouldn't ________ today.
+- Not only did ________ help me, but it also ________.
+
+### 5. Unit 24 Quiz
+
+1. Complete: 'Not only _____ the quiz, but she also helped her classmate.'
+   - A) she passed
+   - B) did she pass
+   - C) passed she
+2. Complete: 'If we had left earlier, we _____ stuck in traffic right now.'
+   - A) wouldn't be
+   - B) won't be
+   - C) hadn't been
+3. Complete: 'Rarely _____ such a clear explanation!'
+   - A) I have heard
+   - B) have I heard
+   - C) heard I
+4. Complete: 'Save a backup copy; _____, you could lose your notes.'
+   - A) otherwise
+   - B) despite
+   - C) nevertheless
+5. Which word means 'certain to happen and impossible to avoid'?
+   - A) inevitable
+   - B) seldom
+   - C) outcome
+
+---
+
+## Unit 25: Tone, Diplomacy & Persuasion
+
+**Level:** Advanced (C1)  
+**Goal:** Use diplomatic softeners and natural collocations in sensitive conversations.  
+**Estimated Time:** ~22 minutes
+
+### 1. Key Words
+
+| Word | Part | Simple Meaning | Example Sentence | Tip |
+| :--- | :--- | :--- | :--- | :--- |
+| **diplomatic** | adjective | skillful at dealing with people without hurting feelings | She gave a diplomatic answer during the tense debate. | Noun: diplomacy. |
+| **acknowledge** | verb | to accept or show you heard someone's point or effort | I completely acknowledge your concern about the deadline. | Strong trust-builder before disagreeing. |
+| **valid** | adjective | reasonable, logical, and worth considering | That is a very valid point. | Opposite: invalid. |
+| **compromise** | noun / verb | an agreement where each side gives a little to meet in the middle | Both teams reached a fair compromise. | Collocation: 'reach a compromise'. |
+| **hesitant** | adjective | slow or unsure before deciding or speaking | People are sometimes hesitant to ask questions in public. | Verb: hesitate. |
+| **feasible** | adjective | possible and practical to do with available time/resources | Finishing by Friday sounds feasible if we split the work. | Synonym: workable / realistic. |
+| **overlook** | verb | to miss noticing something, often by accident | Wait—we might have overlooked one tiny detail. | Much gentler than 'You forgot!' |
+| **mutual** | adjective | shared equally by two or more people | Good teamwork depends on mutual respect. | Collocations: mutual respect, mutual benefit. |
+
+### 2. Grammar: Diplomatic Disagreement & Softening Language
+
+In advanced English, *how* you say no matters just as much as grammar accuracy.
+
+#### The 3-Step Diplomatic Response (Acknowledge → Pivot → Propose)
+Instead of blunt 'You're wrong' or 'No, that won't work', acknowledge first, soften with 'I'm afraid / might / tend to', and offer a practical option.
+
+**Pattern:** `I see your point about X; however, I wonder if we might try Y.`
+
+- That's a valid point; at the same time, our budget might be a bit tight for that.
+- I hear where you're coming from. Could we perhaps test a smaller version first?
+
+#### Using 'We' & Tentative Verbs (seem, appear, might have overlooked)
+Shifting from 'You forgot' to 'We might have overlooked' keeps conversations collaborative rather than defensive.
+
+**Pattern:** `Blunt: You missed a step.  |  Diplomatic: It looks like we might have overlooked a step.`
+
+- I'm not entirely sure that timeline is feasible just yet.
+- Would it make sense to revisit that idea next week?
+
+**Common Mistakes to Avoid:**
+- ~~No, your idea is impossible and wrong.~~ -> **I see what you're aiming for, though I'm concerned that timeline might not be feasible.** (Diplomatic C1 English preserves mutual respect while still saying no clearly.)
+- ~~We did a compromise.~~ -> **We reached a compromise.** (Natural English collocation is 'reach / find a compromise' (not 'do').)
+
+### 3. Reading Story: Reaching Agreement Without Friction
+
+In workplace discussions, smart speakers rarely try to win an argument by raising their voices.  
+Instead, they begin by acknowledging what is valid in the other person's view, which lowers tension immediately.  
+Rather than accusing someone of making a mistake, a diplomatic colleague asks gently whether an assumption might have been overlooked.  
+When goals clash, framing suggestions as feasible experiments—such as running a one-week trial—makes hesitant listeners far more open.  
+Ultimately, mutual respect turns difficult disagreements into productive compromises.  
+
+**Check Your Reading:**
+1. Why does acknowledging the other person's valid point help first?
+   - A) It ends the meeting fast
+   - B) It lowers tension immediately
+   - C) It changes the topic
+2. How can you make hesitant listeners more open to a new idea?
+   - A) Speak louder
+   - B) Frame it as a feasible small experiment
+   - C) Ignore their questions
+
+### 4. Speaking Practice: Disagreeing Politely in a Meeting
+
+*Discussing a tight project deadline.*
+
+- **Manager:** Could we launch the entire new site by Wednesday morning?
+- **You:** I completely acknowledge why launching early would help; however, I'm slightly hesitant about Wednesday.
+- **Manager:** Why? Do you think it isn't feasible?
+- **You:** We might have overlooked audio testing on mobile phones, which takes an extra day.
+- **Manager:** That's a valid point. What compromise would you suggest?
+- **You:** Could we release the core pages on Wednesday and add the extra guides by Friday?
+
+**Say This Out Loud About Yourself:**
+- I see your point about ________; however, I wonder if ________.
+- To reach a fair compromise, perhaps we could ________.
+
+### 5. Unit 25 Quiz
+
+1. Which reply is most diplomatic when you disagree?
+   - A) That's wrong.
+   - B) That's a valid point; however, I wonder if another option is more feasible.
+   - C) You overlooked everything.
+2. Complete: 'After an hour of discussion, both sides _____ a compromise.'
+   - A) reached
+   - B) did
+   - C) made
+3. Which verb gently means 'missed noticing something by accident'?
+   - A) overlook
+   - B) insist
+   - C) blame
+4. Which word means 'practical and possible to achieve'?
+   - A) feasible
+   - B) hesitant
+   - C) mutual
+5. Complete: 'Good leadership is built on _____ trust.'
+   - A) mutual
+   - B) feasible
+   - C) overlooked
+
+---
+
+## Unit 26: Idiomatic Fluency & Public Speaking
+
+**Level:** Advanced (C1)  
+**Goal:** Use 8 natural C1 expressions accurately and structure a memorable message.  
+**Estimated Time:** ~22 minutes
+
+### 1. Key Words
+
+| Word | Part | Simple Meaning | Example Sentence | Tip |
+| :--- | :--- | :--- | :--- | :--- |
+| **on the same page** | idiom | agreeing and understanding a plan in the same way | Let's review the checklist so everyone is on the same page. | Very common at work and in group projects. |
+| **silver lining** | idiom | a positive side inside a difficult situation | Being stuck indoors was boring, though the silver lining was finishing my book. | Full proverb: 'Every cloud has a silver lining.' |
+| **read between the lines** | idiom | to understand the hidden or unspoken meaning | She didn't complain directly, yet reading between the lines, she needed a break. | Used for emails, tones, and stories. |
+| **think outside the box** | idiom | to think creatively beyond standard habits | Designing your own study website is thinking outside the box! | Means creative problem-solving. |
+| **keep someone posted** | idiom | to update someone regularly with new news | I'll keep you posted as soon as I hear back. | Warm ending for messages and calls. |
+| **wrap up** | phrasal verb | to finish a meeting, lesson, or talk cleanly | To wrap up, let's review our three main takeaways. | Noun: a quick wrap-up. |
+| **takeaway** | noun | the key idea people remember after a talk or lesson | My biggest takeaway is that consistency beats speed. | Also means takeout food in UK English. |
+| **articulate** | verb / adj | able to express thoughts clearly and smoothly | She is remarkably articulate in two languages. | Pronounced ar-TIK-yuh-lit (adj). |
+
+### 2. Grammar: Structuring a Confident Short Talk (Rule of Three)
+
+Advanced speakers sound clear not by talking fast, but by guiding listeners through clean signposts.
+
+#### The 3-Part Talk Formula (Hook → 3 Clear Points → Takeaway)
+Open with a relatable question or fact, group your thoughts into up to 3 points ('First..., Second..., Finally...'), and close with one memorable takeaway.
+
+**Pattern:** `Open Hook → Three Signposted Points → Wrap-Up Takeaway`
+
+- Today I'd like to share three simple habits that transformed my English.
+- To wrap up, remember this single takeaway: ten minutes every day beats two hours once a month.
+
+#### Using Idioms Sparingly & Naturally
+One well-placed idiom makes you sound vivid; forcing five in one sentence sounds unnatural. Match the idiom to the situation.
+
+**Pattern:** `Let's make sure we're on the same page before we wrap up.`
+
+- Missing the early train forced me to walk, and the silver lining was discovering a great bakery.
+- I'll keep you posted once the final schedule is confirmed.
+
+**Common Mistakes to Avoid:**
+- ~~Let's be on the same paper.~~ -> **Let's make sure we're on the same page.** (Always use 'page' in the idiom 'on the same page'.)
+- ~~I'll keep you posting.~~ -> **I'll keep you posted.** (Always use 'posted' (-ed) in 'keep you posted'.)
+
+### 3. Reading Story: From First Letters to Confident Fluency
+
+Think back to the first time you heard an English conversation and couldn't catch every word.  
+Across twenty-six units—from A-to-Z sounds all the way to nuanced persuasion—you built the entire foundation brick by brick.  
+Even when grammar rules looked puzzling, the silver lining of steady practice is that patterns eventually feel automatic.  
+Now you can read between the lines, articulate ideas calmly, and wrap up talks with real clarity.  
+Keep your own notebook growing, revisit tough flashcards occasionally, and remember your key takeaway: English belongs to you whenever you use it!  
+
+**Check Your Reading:**
+1. What is described as the silver lining of steady practice?
+   - A) Grammar patterns eventually feel automatic
+   - B) Never reading another book
+   - C) Memorizing 10,000 rules in one night
+2. What is the final takeaway of the whole course?
+   - A) Only study once a month
+   - B) English belongs to you whenever you use it
+   - C) Wait until you know every word before speaking
+
+### 4. Speaking Practice: Giving a 1-Minute Wrap-Up Talk
+
+*Sharing what worked best in your English study journey.*
+
+- **Host:** You've made amazing progress this year! What was your secret?
+- **You:** Thanks! Honestly, I decided to think outside the box and build a simple daily routine just for me.
+- **Host:** What were your top takeaways?
+- **You:** First, listen slowly; second, read short stories out loud; and finally, write one real sentence every night.
+- **Host:** Those are super practical tips—we're definitely on the same page!
+- **You:** To wrap up, small steps add up faster than anyone expects. I'll keep you posted on my next goal!
+
+**Say This Out Loud About Yourself:**
+- One recent setback had a surprise silver lining: ________.
+- To wrap up my English goals, my main takeaway is ________.
+
+### 5. Unit 26 Quiz
+
+1. What does 'We are on the same page' mean?
+   - A) We are reading the same paper book
+   - B) We agree and understand the plan the same way
+   - C) We finished studying
+2. Complete: 'Thanks for letting me know—please keep me _____!'
+   - A) posting
+   - B) posted
+   - C) post
+3. Which idiom means 'finding something good inside a difficult situation'?
+   - A) silver lining
+   - B) read between the lines
+   - C) wrap up
+4. What does 'read between the lines' mean?
+   - A) Read twice as fast
+   - B) Understand an unspoken or hidden meaning
+   - C) Skip every other line
+5. What does 'wrap up a meeting' mean?
+   - A) Cancel it before starting
+   - B) Finish and summarize it cleanly
+   - C) Make it longer
+
+---
+
+# Complete Reference (Tenses, Irregular Verbs & Question Words)
+
+## All 12 English Tenses
+
+| Tense | Level | When to Use | Formula | Example | Signal Words |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Present Simple** | A1 | Daily habits, routines, facts, and things always true | `I/You/We/They + base verb  |  He/She/It + verb-s` | I study English every evening. | every day, usually, always, often, never |
+| **Present Continuous** | A1 | Actions happening right now or temporary plans around now | `am / is / are + verb-ing` | Look outside! It is raining right now. | now, right now, at the moment, today |
+| **Present Perfect** | A2 | Life experiences (no exact date) or past actions connected to now | `have / has + 3rd form (past participle)` | She has already read three English stories. | ever, never, already, yet, just, since, for |
+| **Present Perfect Continuous** | B2 | Actions that started in the past and are still going on now | `have / has been + verb-ing` | I have been practicing speaking for twenty minutes. | for, since, all morning, lately |
+| **Past Simple** | A1 | Finished actions at a specific time in the past | `verb-ed (regular) or 2nd form (went, saw)  |  didn't + base verb` | Yesterday, we went to the beach and ate fruit. | yesterday, last week, two days ago, in 2024 |
+| **Past Continuous** | B1 | A longer background action in progress in the past | `was / were + verb-ing` | I was walking home when my friend called. | while, when, at 8 p.m. yesterday |
+| **Past Perfect** | B2 | An earlier past action that finished before another past event | `had + 3rd form (past participle)` | When we arrived at the station, the train had already left. | before, after, already, by the time |
+| **Past Perfect Continuous** | C1 | Showing how long an earlier action had been running before a past moment | `had been + verb-ing` | They had been waiting for an hour before the bus arrived. | for, since, before |
+| **Future Simple (Will)** | A2 | Quick decisions made now, offers, promises, and predictions | `will ('ll) / won't + base verb` | Your bag looks heavy—I will help you carry it! | tomorrow, soon, I think, maybe, next year |
+| **Be Going To (Future Plan)** | A1 | Future plans already decided before speaking | `am / is / are + going to + base verb` | I am going to buy a blue shirt this weekend. | tonight, tomorrow, next weekend, next month |
+| **Future Continuous** | B2 | An action that will be in progress at a specific time in the future | `will be + verb-ing` | At 8:00 tonight, I will be cooking dinner. | at this time tomorrow, at 9 p.m. tonight |
+| **Future Perfect** | C1 | An action that will be finished before a future deadline | `will have + 3rd form (past participle)` | By next June, I will have completed all twenty-six units! | by tomorrow, by next year, before Friday |
+
+## 54 Essential Irregular Verbs
+
+| Base (1st) | Past Simple (2nd) | Past Participle (3rd) | Example |
+| :--- | :--- | :--- | :--- |
+| **be** | was / were | been | She has been very helpful today. |
+| **begin** | began | begun | The lesson began at nine o'clock. |
+| **break** | broke | broken | Oops, I broke the teacup. |
+| **bring** | brought | brought | Please bring your notebook. |
+| **build** | built | built | They built this library in 2010. |
+| **buy** | bought | bought | He bought fresh bread yesterday. |
+| **catch** | caught | caught | We caught the early morning train. |
+| **choose** | chose | chosen | She chose the blue shirt. |
+| **come** | came | come | My cousin came to visit last week. |
+| **cut** | cut | cut | I cut two slices of lemon. |
+| **do** | did | done | Have you done your daily review? |
+| **drink** | drank | drunk | I drank warm tea this morning. |
+| **drive** | drove | driven | Dad drove us to the airport. |
+| **eat** | ate | eaten | We ate lunch at the café. |
+| **fall** | fell | fallen | Leaves fell onto the quiet path. |
+| **feel** | felt | felt | I felt proud after speaking aloud. |
+| **find** | found | found | I found my missing keys! |
+| **fly** | flew | flown | Have you ever flown in a plane? |
+| **forget** | forgot | forgotten | Don't forget your passport! |
+| **get** | got | gotten / got | I got a friendly message from Sam. |
+| **give** | gave | given | The teacher gave us clear tips. |
+| **go** | went | gone | Yesterday, we went to the park. |
+| **grow** | grew | grown | My vocabulary has grown a lot. |
+| **have** | had | had | We had a great conversation. |
+| **hear** | heard | heard | Did you hear that sound? |
+| **keep** | kept | kept | She kept a daily English diary. |
+| **know** | knew | known | I have known Leo for five years. |
+| **leave** | left | left | The bus left five minutes ago. |
+| **let** | let | let | Let me know when you arrive. |
+| **lose** | lost | lost | He lost his umbrella on the bus. |
+| **make** | made | made | She made vegetable soup. |
+| **meet** | met | met | Nice to meet you! We met on Monday. |
+| **pay** | paid | paid | I paid twenty dollars for this book. |
+| **put** | put | put | Put the keys on the table. |
+| **read** | read (red) | read (red) | I read one short story last night. |
+| **run** | ran | run | She ran two miles in the park. |
+| **say** | said | said | He said hello with a smile. |
+| **see** | saw | seen | We saw a funny movie. |
+| **send** | sent | sent | I sent the email this morning. |
+| **sing** | sang | sung | They sang a happy birthday song. |
+| **sit** | sat | sat | We sat near the sunny window. |
+| **sleep** | slept | slept | I slept eight hours last night. |
+| **speak** | spoke | spoken | She spoke slowly and clearly. |
+| **stand** | stood | stood | Everyone stood up to clap. |
+| **swim** | swam | swum | We swam in the warm ocean. |
+| **take** | took | taken | I took the bus to work. |
+| **teach** | taught | taught | Ms. Lin taught us polite phrases. |
+| **tell** | told | told | My friend told me a funny story. |
+| **think** | thought | thought | I thought that quiz was easy! |
+| **understand** | understood | understood | Now I understood the rule clearly. |
+| **wake** | woke | woken | I woke up at seven o'clock. |
+| **wear** | wore | worn | He wore a warm jacket today. |
+| **win** | won | won | Our neighborhood team won the match! |
+| **write** | wrote | written | I wrote three sentences in my notebook. |
+
+## Question Words Guide
+
+| Word | Use | Example |
+| :--- | :--- | :--- |
+| **Who** | asks about a person | Who is your English teacher? |
+| **What** | asks about a thing or action | What is your favorite food? |
+| **Where** | asks about a place | Where is the nearest train station? |
+| **When** | asks about time or a date | When does the café open? |
+| **Why** | asks for a reason (answer often uses 'because') | Why are you learning English? |
+| **Which** | asks you to choose from specific options | Which shirt do you prefer—blue or green? |
+| **How** | asks about the way or condition | How do I get to the museum? |
+| **How much / How many** | price/uncountable (much) vs. countable number (many) | How much is this book? How many units are there? |
+
+---
+
+# Answer Key (Units 1–26)
 
 ### Unit 1: Alphabet, Sounds & Basic Greetings
 
@@ -2169,3 +3089,107 @@ By the way, whenever a new English phrase seems tricky, ask 'What does that mean
 - 3. **B) makes** — The fixed phrase is 'make sense'.
 - 4. **A) Sounds good!** — 'Sounds good!' means you like the plan.
 - 5. **B) By the way** — 'By the way' smoothly introduces a new topic.
+
+### Unit 19: Passive Voice & Explaining Processes
+
+**Reading Answers:**
+- 1. **B) Every chapter is written and checked** — First, 'every chapter is written, checked carefully for clear grammar, and arranged'.
+- 2. **A) Because the process steps matter more than individual workers** — The passive highlights the steps of the process.
+
+**Quiz Answers:**
+- 1. **B) are** — 'These notebooks' is plural, so use 'are made'.
+- 2. **A) was** — Single past fact -> 'was opened'.
+- 3. **B) been** — Present Perfect Passive uses 'has been + 3rd form'.
+- 4. **B) My phone was fixed yesterday.** — Use 'was' + 3rd form ('fixed').
+- 5. **A) automatically** — 'Automatically' means happening on its own.
+
+### Unit 20: Modals of Deduction & Past Regrets
+
+**Reading Answers:**
+- 1. **B) Because the tables inside were set cleanly** — She noticed 'the tables inside are all set cleanly'.
+- 2. **A) Checked their page before walking over** — Mia said: 'I should have checked their page before walking over.'
+
+**Quiz Answers:**
+- 1. **A) must** — Strong evidence -> 'must be'.
+- 2. **B) can't** — Logically impossible -> 'can't be'.
+- 3. **B) should have** — Past missed action -> 'should have + 3rd form'.
+- 4. **A) might have** — 50% possibility in the past -> 'might have'.
+- 5. **B) exhausted** — 'Exhausted' means completely out of energy.
+
+### Unit 21: Reported Speech & Polite Indirect Questions
+
+**Reading Answers:**
+- 1. **B) Hold his package safely inside** — She 'offered to hold the package safely inside'.
+- 2. **A) The street was being cleaned early** — She 'reminded him that the street was being cleaned early tomorrow morning'.
+
+**Quiz Answers:**
+- 1. **B) He told me he was hungry.** — Always put a person after 'told': 'told me'.
+- 2. **C) the shop closes** — Use normal statement word order ('the shop closes') in indirect questions.
+- 3. **B) would** — 'Will' shifts back to 'would' in past reported speech.
+- 4. **B) Please explain this rule to me.** — Say 'explain something to someone'.
+- 5. **A) accurate** — 'Accurate' means exact and correct.
+
+### Unit 22: Debate, Cause & Effect & Nuance
+
+**Reading Answers:**
+- 1. **B) Fewer distractions and visual memory** — Printed books offer 'fewer distractions' and support visual memory.
+- 2. **B) Balancing reading with active speaking** — Both tools work well 'when you balance reading with active speaking'.
+
+**Quiz Answers:**
+- 1. **B) Despite being tired, he kept reading.** — Use 'despite' + verb-ing (never 'despite of').
+- 2. **A) due to** — 'Due to' + noun gives the cause.
+- 3. **C) whereas** — 'Whereas' compares two contrasting preferences.
+- 4. **A) tend to** — 'Tend to' expresses a balanced general pattern.
+- 5. **A) on** — Say 'have an impact on something'.
+
+### Unit 23: Academic & Professional Precision
+
+**Reading Answers:**
+- 1. **B) By how quickly and accurately a reader understands the point** — Editors value 'how quickly and accurately a reader grasps the main point'.
+- 2. **B) Making a complex idea feel effortless to understand** — The final sentence says mastery is 'making a complex idea feel effortless to understand'.
+
+**Quiz Answers:**
+- 1. **A) It rained; consequently, the event moved indoors.** — Use a semicolon (or period) before 'consequently' and a comma after it.
+- 2. **A) because we are ready** — 'Because' replaces 'due to the fact that' concisely.
+- 3. **A) demonstrate** — 'Demonstrate' means prove or show clearly.
+- 4. **A) crucial** — Common collocation: 'play a crucial role'.
+- 5. **A) furthermore** — 'Furthermore' adds a supporting point.
+
+### Unit 24: Mixed Conditionals & Emphasis
+
+**Reading Answers:**
+- 1. **A) He would probably still feel terrified of public speaking** — The mixed conditional says he 'would probably still feel terrified ... today'.
+- 2. **B) To emphasize how unusual and powerful that evening was** — Fronting 'Rarely' with inversion creates strong emphasis.
+
+**Quiz Answers:**
+- 1. **B) did she pass** — Invert with 'did she pass' after sentence-initial 'Not only'.
+- 2. **A) wouldn't be** — Past unreal condition + present result -> 'wouldn't be'.
+- 3. **B) have I heard** — Invert 'have I heard' after 'Rarely'.
+- 4. **A) otherwise** — 'Otherwise' means 'if you do not do that'.
+- 5. **A) inevitable** — 'Inevitable' means unavoidable.
+
+### Unit 25: Tone, Diplomacy & Persuasion
+
+**Reading Answers:**
+- 1. **B) It lowers tension immediately** — Acknowledging what is valid 'lowers tension immediately'.
+- 2. **B) Frame it as a feasible small experiment** — 'Framing suggestions as feasible experiments ... makes hesitant listeners far more open'.
+
+**Quiz Answers:**
+- 1. **B) That's a valid point; however, I wonder if another option is more feasible.** — Acknowledge + soften + propose keeps mutual respect.
+- 2. **A) reached** — Natural collocation: 'reach a compromise'.
+- 3. **A) overlook** — 'Overlook' avoids sounding accusing.
+- 4. **A) feasible** — 'Feasible' means workable and realistic.
+- 5. **A) mutual** — 'Mutual trust' means shared by both sides.
+
+### Unit 26: Idiomatic Fluency & Public Speaking
+
+**Reading Answers:**
+- 1. **A) Grammar patterns eventually feel automatic** — Steady practice makes grammar patterns 'eventually feel automatic'.
+- 2. **B) English belongs to you whenever you use it** — The final takeaway is: 'English belongs to you whenever you use it!'
+
+**Quiz Answers:**
+- 1. **B) We agree and understand the plan the same way** — 'On the same page' means sharing the same understanding.
+- 2. **B) posted** — Fixed idiom: 'keep someone posted'.
+- 3. **A) silver lining** — A 'silver lining' is the bright/positive side of a tough situation.
+- 4. **B) Understand an unspoken or hidden meaning** — It means catching what isn't directly stated.
+- 5. **B) Finish and summarize it cleanly** — 'Wrap up' means finish cleanly.
