@@ -1,0 +1,32 @@
+window.STUDY_DATA = {
+  appTitle: "My English Study",
+  levels: [
+    { id: "all", label: "All Units (1–18)" },
+    { id: "beginner", label: "Beginner A1 (1–10)" },
+    { id: "elementary", label: "Elementary A2 (11–14)" },
+    { id: "intermediate", label: "Intermediate B1 (15–18)" }
+  ],
+  dailySteps: [
+    {
+      id: "step-words",
+      title: "1. Learn 5–8 Words",
+      description: "Listen to each new word and read the example sentence."
+    },
+    {
+      id: "step-grammar",
+      title: "2. Read Simple Grammar",
+      description: "Look at the pattern and check the wrong vs. right examples."
+    },
+    {
+      id: "step-reading",
+      title: "3. Read One Short Story",
+      description: "Click Listen to hear each sentence while you read."
+    },
+    {
+      id: "step-speaking",
+      title: "4. Speak Out Loud",
+      description: "Repeat the dialogue slowly, then say your own sentence."
+    }
+  ],
+  units: [].concat(window.STUDY_UNITS_PART1 || [], window.STUDY_UNITS_PART2 || [])
+};
