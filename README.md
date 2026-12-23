@@ -20,7 +20,9 @@ This project is made **only for you** to practice English by yourself — from *
   * **Level 3 — Intermediate B1 (Units 15–18):** Work & interviews, connected stories, conditionals (`if...`), and everyday idioms.
   * **Level 4 — Upper-Intermediate B2 (Units 19–22):** Passive voice, deduction & regrets (`must have / should have`), reported speech & indirect questions, and balanced debate.
   * **Level 5 — Advanced C1 (Units 23–26):** Professional clarity, mixed conditionals & inversion, diplomatic tone, and idiomatic public speaking.
-* **Tenses & Verbs Reference:** All **12 English Tenses**, **54 Essential Irregular Verbs** (searchable + audio), and a **Question Words Guide**.
+* **Tenses & Verbs Reference:** All **12 English Tenses**, **54 Essential Irregular Verbs**, and a **Question Words Guide**.
+* **V1 V2 V3 Verbs Page:** **6,458 English verbs** (V1 Base, V2 Past, V3 Past Participle, and V-ing) with Irregular/Regular filters, A–Z filter, search, and audio.
+* **14,500+ Words Page:** **14,519 English words** in one searchable page (ordered by common everyday use, with V1/V2/V3 badges on verbs and audio).
 * **Audio Buttons (`🔊`):** Click to hear any letter, number, word, verb, story, or sentence. Use **Slow Speed (0.7x)** at the top if you want slower speaking.
 * **Word Flashcards:** Practice all **208 words** and mark words to review later.
 * **My Personal Notebook:** Write your own English words and daily sentences. Everything saves privately on your computer.

@@ -7,6 +7,14 @@
     throw new Error("STUDY_DATA failed to load.");
   }
 
+  const VERBS_BANK = window.STUDY_VERBS_BANK || [];
+  const WORD_BANK = window.STUDY_WORD_BANK || [];
+  const verbByBase = new Map();
+  for (const row of VERBS_BANK) {
+    if (!verbByBase.has(row[0])) verbByBase.set(row[0], row);
+  }
+  const ALL_LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
+
   const allWords = DATA.units.flatMap((unit) =>
     unit.words.map((w) => ({
       ...w,
@@ -67,6 +75,8 @@
   let flashcardFlipped = false;
   let activeSpeechResult = {};
   let verbSearchQuery = "";
+  let verbsBankState = { type: "all", sort: "common", letter: "all", query: "", limit: 200 };
+  let wordBankState = { filter: "all", letter: "all", query: "", limit: 250 };
 
   function saveState() {
     try {
@@ -224,6 +234,8 @@
       unit: [`Unit ${unit.number}: ${unit.title}`, `${unit.levelLabel} • ${unit.subtitle}`],
       flashcards: ["Word Flashcards", "Click a card to see the meaning and listen"],
       reference: ["Tenses & Verbs Reference", "All 12 English tenses, 54 irregular verbs, and question words"],
+      verbs: ["V1 V2 V3 Verbs", `All ${VERBS_BANK.length.toLocaleString()} English verbs (Base, Past, Past Participle, -ing)`],
+      wordbank: ["14,500+ English Words", `Browse and search ${WORD_BANK.length.toLocaleString()} English words in one page`],
       notebook: ["My Personal Notebook", "Save your own English words and practice sentences"],
       book: ["Seang Book English", "Read all 26 units (A1–C1) & reference charts, or print as PDF"]
     };
@@ -962,6 +974,216 @@
     `;
   }
 
+  function renderAlphaPills(activeLetter, actionName) {
+    const btns = [`<button type="button" class="alpha-btn ${activeLetter === "all" ? "is-active" : ""}" data-action="${actionName}" data-letter="all">All</button>`]
+      .concat(
+        ALL_LETTERS.map(
+          (ch) =>
+            `<button type="button" class="alpha-btn ${activeLetter === ch ? "is-active" : ""}" data-action="${actionName}" data-letter="${ch}">${ch.toUpperCase()}</button>`
+        )
+      )
+      .join("");
+    return `<div class="alpha-bar" aria-label="Filter by starting letter">${btns}</div>`;
+  }
+
+  function getFilteredVerbsBank() {
+    const q = verbsBankState.query.trim().toLowerCase();
+    let list = VERBS_BANK.filter((v) => {
+      if (verbsBankState.type === "irregular" && v[4] !== 1) return false;
+      if (verbsBankState.type === "regular" && v[4] !== 0) return false;
+      if (verbsBankState.letter !== "all" && !v[0].startsWith(verbsBankState.letter)) return false;
+      if (q) {
+        return v[0].includes(q) || v[1].includes(q) || v[2].includes(q) || v[3].includes(q);
+      }
+      return true;
+    });
+    if (verbsBankState.sort === "az") {
+      list = [...list].sort((a, b) => a[0].localeCompare(b[0]));
+    }
+    return list;
+  }
+
+  function buildVerbsBankBody() {
+    const list = getFilteredVerbsBank();
+    const shown = verbsBankState.limit === Infinity ? list : list.slice(0, verbsBankState.limit);
+    const rowsHtml = shown.length
+      ? shown
+          .map((v) => {
+            const [v1, v2, v3, ving, irreg] = v;
+            const speakLine = `${v1}, ${v2.replace(/\s*\/\s*/g, " or ")}, ${v3.replace(/\s*\/\s*/g, " or ")}`;
+            const tag = irreg
+              ? '<span class="verb-tag-irreg">Irregular</span>'
+              : '<span class="verb-tag-reg">Regular</span>';
+            return `
+              <tr>
+                <td><strong>${escapeHtml(v1)}</strong></td>
+                <td>${escapeHtml(v2)}</td>
+                <td>${escapeHtml(v3)}</td>
+                <td>${escapeHtml(ving)}</td>
+                <td>${tag}</td>
+                <td>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(speakLine)}">🔊</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="save-bank-word" data-word="${escapeHtml(v1)}">+</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("")
+      : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">No verbs match your search.</td></tr>`;
+
+    const remaining = list.length - shown.length;
+    const footerControls =
+      remaining > 0
+        ? `
+          <div class="bank-load-bar">
+            <span style="color:var(--text-muted);font-size:0.9rem">
+              Showing <strong>${shown.length.toLocaleString()}</strong> of <strong>${list.length.toLocaleString()}</strong> matching verbs
+            </span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="more-verbs">+ Show 500 More</button>
+              <button type="button" class="btn btn-soft btn-sm" data-action="all-verbs">Show All ${list.length.toLocaleString()} on This Page</button>
+            </div>
+          </div>
+        `
+        : `<div class="bank-load-bar"><span style="color:var(--text-muted);font-size:0.9rem">Showing all <strong>${list.length.toLocaleString()}</strong> matching verbs on this page.</span></div>`;
+
+    return `
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr><th>V1 (Base)</th><th>V2 (Past)</th><th>V3 (Participle)</th><th>V-ing</th><th>Type</th><th>Audio / Save</th></tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+      ${footerControls}
+    `;
+  }
+
+  function renderVerbsBank() {
+    const irregTotal = VERBS_BANK.filter((v) => v[4] === 1).length;
+    const regTotal = VERBS_BANK.length - irregTotal;
+
+    return `
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <h2 style="margin:0">V1 · V2 · V3 English Verbs (${VERBS_BANK.length.toLocaleString()} Verbs)</h2>
+            <p style="margin:4px 0 0;color:var(--text-muted)">
+              Search any verb in V1, V2, or V3, click 🔊 to hear it, or tap <strong>+</strong> to save to your notebook.
+            </p>
+          </div>
+          <input id="verbsSearchInput" class="ref-search-input" type="search" value="${escapeHtml(verbsBankState.query)}" placeholder="Search V1, V2, V3 (e.g. go, went, gone)..." />
+        </div>
+
+        <div class="level-filter-bar" style="margin-top:14px;margin-bottom:0">
+          <button type="button" class="level-pill ${verbsBankState.type === "all" ? "is-active" : ""}" data-action="verbs-type" data-type="all">All (${VERBS_BANK.length.toLocaleString()})</button>
+          <button type="button" class="level-pill ${verbsBankState.type === "irregular" ? "is-active" : ""}" data-action="verbs-type" data-type="irregular">Irregular (${irregTotal})</button>
+          <button type="button" class="level-pill ${verbsBankState.type === "regular" ? "is-active" : ""}" data-action="verbs-type" data-type="regular">Regular (${regTotal.toLocaleString()})</button>
+          <button type="button" class="level-pill ${verbsBankState.sort === "common" ? "is-active" : ""}" data-action="verbs-sort" data-sort="common">Sort: Most Common</button>
+          <button type="button" class="level-pill ${verbsBankState.sort === "az" ? "is-active" : ""}" data-action="verbs-sort" data-sort="az">Sort: A–Z</button>
+        </div>
+
+        ${renderAlphaPills(verbsBankState.letter, "verbs-letter")}
+        <div id="verbsPageBody">${buildVerbsBankBody()}</div>
+      </div>
+    `;
+  }
+
+  function getFilteredWordBank() {
+    const q = wordBankState.query.trim().toLowerCase();
+    const res = [];
+    for (let i = 0; i < WORD_BANK.length; i++) {
+      const w = WORD_BANK[i];
+      if (wordBankState.filter === "verbs" && !verbByBase.has(w)) continue;
+      if (wordBankState.letter !== "all" && !w.startsWith(wordBankState.letter)) continue;
+      if (q && !w.includes(q)) continue;
+      res.push({ rank: i + 1, word: w, verb: verbByBase.get(w) || null });
+    }
+    return res;
+  }
+
+  function buildWordBankBody() {
+    const list = getFilteredWordBank();
+    const shown = wordBankState.limit === Infinity ? list : list.slice(0, wordBankState.limit);
+    const rowsHtml = shown.length
+      ? shown
+          .map((item) => {
+            const vBadge = item.verb
+              ? `<span class="${item.verb[4] ? "verb-tag-irreg" : "verb-tag-reg"}">V1/V2/V3: ${escapeHtml(item.verb[0])} · ${escapeHtml(item.verb[1])} · ${escapeHtml(item.verb[2])}</span>`
+              : `<span style="color:var(--text-muted);font-size:0.84rem">vocabulary</span>`;
+            return `
+              <tr>
+                <td style="color:var(--text-muted);width:70px">#${item.rank}</td>
+                <td><strong style="font-size:1.03rem">${escapeHtml(item.word)}</strong></td>
+                <td>${vBadge}</td>
+                <td>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(item.word)}">🔊</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="save-bank-word" data-word="${escapeHtml(item.word)}">+</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("")
+      : `<tr><td colspan="4" style="text-align:center;color:var(--text-muted)">No words match your search.</td></tr>`;
+
+    const remaining = list.length - shown.length;
+    const footerControls =
+      remaining > 0
+        ? `
+          <div class="bank-load-bar">
+            <span style="color:var(--text-muted);font-size:0.9rem">
+              Showing <strong>${shown.length.toLocaleString()}</strong> of <strong>${list.length.toLocaleString()}</strong> words
+            </span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="more-wordbank">+ Show 500 More</button>
+              <button type="button" class="btn btn-soft btn-sm" data-action="all-wordbank">Show All ${list.length.toLocaleString()} on This Page</button>
+            </div>
+          </div>
+        `
+        : `<div class="bank-load-bar"><span style="color:var(--text-muted);font-size:0.9rem">Showing all <strong>${list.length.toLocaleString()}</strong> matching words on this page.</span></div>`;
+
+    return `
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr><th>Rank</th><th>Word</th><th>Verb Forms / Type</th><th>Audio / Save</th></tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+      ${footerControls}
+    `;
+  }
+
+  function renderWordBank() {
+    return `
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <h2 style="margin:0">${WORD_BANK.length.toLocaleString()} English Words in One Page</h2>
+            <p style="margin:4px 0 0;color:var(--text-muted)">
+              Ordered from the most common everyday words first. Verbs also show V1 · V2 · V3!
+            </p>
+          </div>
+          <input id="wordBankSearchInput" class="ref-search-input" type="search" value="${escapeHtml(wordBankState.query)}" placeholder="Search ${WORD_BANK.length.toLocaleString()} words..." />
+        </div>
+
+        <div class="level-filter-bar" style="margin-top:14px;margin-bottom:0">
+          <button type="button" class="level-pill ${wordBankState.filter === "all" ? "is-active" : ""}" data-action="wordbank-filter" data-filter="all">All Words (${WORD_BANK.length.toLocaleString()})</button>
+          <button type="button" class="level-pill ${wordBankState.filter === "verbs" ? "is-active" : ""}" data-action="wordbank-filter" data-filter="verbs">Verbs with V1/V2/V3</button>
+        </div>
+
+        ${renderAlphaPills(wordBankState.letter, "wordbank-letter")}
+        <div id="wordBankPageBody">${buildWordBankBody()}</div>
+      </div>
+    `;
+  }
+
   function renderBook() {
     const chaptersHtml = getLevelUnits()
       .map((u) => {
@@ -1069,6 +1291,8 @@
     else if (state.activeView === "unit") main.innerHTML = renderUnit();
     else if (state.activeView === "flashcards") main.innerHTML = renderFlashcards();
     else if (state.activeView === "reference") main.innerHTML = renderReference();
+    else if (state.activeView === "verbs") main.innerHTML = renderVerbsBank();
+    else if (state.activeView === "wordbank") main.innerHTML = renderWordBank();
     else if (state.activeView === "notebook") main.innerHTML = renderNotebook();
     else if (state.activeView === "book") main.innerHTML = renderBook();
   }
@@ -1300,6 +1524,60 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "print-book") {
         window.print();
+      } else if (action === "verbs-type") {
+        verbsBankState.type = target.dataset.type;
+        verbsBankState.limit = 200;
+        render();
+      } else if (action === "verbs-sort") {
+        verbsBankState.sort = target.dataset.sort;
+        verbsBankState.limit = 200;
+        render();
+      } else if (action === "verbs-letter") {
+        verbsBankState.letter = target.dataset.letter;
+        verbsBankState.limit = 200;
+        render();
+      } else if (action === "more-verbs") {
+        verbsBankState.limit += 500;
+        const body = document.getElementById("verbsPageBody");
+        if (body) body.innerHTML = buildVerbsBankBody();
+      } else if (action === "all-verbs") {
+        verbsBankState.limit = Infinity;
+        const body = document.getElementById("verbsPageBody");
+        if (body) body.innerHTML = buildVerbsBankBody();
+      } else if (action === "wordbank-filter") {
+        wordBankState.filter = target.dataset.filter;
+        wordBankState.limit = 250;
+        render();
+      } else if (action === "wordbank-letter") {
+        wordBankState.letter = target.dataset.letter;
+        wordBankState.limit = 250;
+        render();
+      } else if (action === "more-wordbank") {
+        wordBankState.limit += 500;
+        const body = document.getElementById("wordBankPageBody");
+        if (body) body.innerHTML = buildWordBankBody();
+      } else if (action === "all-wordbank") {
+        wordBankState.limit = Infinity;
+        const body = document.getElementById("wordBankPageBody");
+        if (body) body.innerHTML = buildWordBankBody();
+      } else if (action === "save-bank-word") {
+        const w = (target.dataset.word || "").trim();
+        if (w && !isWordInNotebook(w)) {
+          const vInfo = verbByBase.get(w);
+          state.notebook.unshift({
+            id: `note-${Date.now()}`,
+            type: "word",
+            text: w,
+            meaning: vInfo ? `Verb forms: V1 ${vInfo[0]} / V2 ${vInfo[1]} / V3 ${vInfo[2]}` : "Saved from Word Bank",
+            example: "",
+            createdAt: getTodayKey()
+          });
+          recordStudyActivity();
+          saveState();
+          showToast(`Saved "${w}" to My Personal Notebook.`);
+        } else if (w) {
+          showToast(`"${w}" is already in your notebook.`);
+        }
       }
     });
 
@@ -1308,6 +1586,16 @@
         verbSearchQuery = e.target.value;
         const tbody = document.getElementById("verbTableBody");
         if (tbody) tbody.innerHTML = buildIrregularVerbRows(verbSearchQuery);
+      } else if (e.target.id === "verbsSearchInput") {
+        verbsBankState.query = e.target.value;
+        verbsBankState.limit = 200;
+        const body = document.getElementById("verbsPageBody");
+        if (body) body.innerHTML = buildVerbsBankBody();
+      } else if (e.target.id === "wordBankSearchInput") {
+        wordBankState.query = e.target.value;
+        wordBankState.limit = 250;
+        const body = document.getElementById("wordBankPageBody");
+        if (body) body.innerHTML = buildWordBankBody();
       }
     });
 
