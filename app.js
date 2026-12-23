@@ -220,12 +220,12 @@
     const unit = getCurrentUnit();
 
     const titles = {
-      home: ["Today's Study", "Complete English-only study from Beginner (A1) to Advanced (C1)"],
+      home: ["Today's Study", "Seang Book English — English-only study from Beginner (A1) to Advanced (C1)"],
       unit: [`Unit ${unit.number}: ${unit.title}`, `${unit.levelLabel} • ${unit.subtitle}`],
       flashcards: ["Word Flashcards", "Click a card to see the meaning and listen"],
       reference: ["Tenses & Verbs Reference", "All 12 English tenses, 54 irregular verbs, and question words"],
       notebook: ["My Personal Notebook", "Save your own English words and practice sentences"],
-      book: ["My Complete Study Book", "Read all 26 units (A1–C1) & reference charts, or print as PDF"]
+      book: ["Seang Book English", "Read all 26 units (A1–C1) & reference charts, or print as PDF"]
     };
     const [t, s] = titles[state.activeView] || titles.home;
     if (titleEl) titleEl.textContent = t;
@@ -1022,7 +1022,7 @@
     return `
       <div class="card no-print" style="margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
         <div>
-          <h2 style="margin:0">My English Study Book (All ${DATA.units.length} Units)</h2>
+          <h2 style="margin:0">Seang Book English (All ${DATA.units.length} Units)</h2>
           <p style="margin:4px 0 0;color:var(--text-muted)">
             Filter by level or read every unit cleanly, then click Print to save a PDF book.
           </p>

@@ -1,5 +1,5 @@
 window.STUDY_DATA = {
-  appTitle: "My English Study",
+  appTitle: "Seang Book English",
   levels: [
     { id: "all", label: "All Units (1–26)" },
     { id: "beginner", label: "Beginner A1 (1–10)" },

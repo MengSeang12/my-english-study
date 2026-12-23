@@ -1,4 +1,4 @@
-# My English Study Book (Complete A1 to C1 — English Only)
+# Seang Book English (Complete A1 to C1 — English Only)
 
 > **For Personal Self-Study** • Study 15–20 minutes a day, speak every example out loud, and check your answers in the Answer Key at the back of the book.
 
