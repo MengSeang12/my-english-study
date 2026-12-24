@@ -405,8 +405,8 @@
     const dailyVerbCard = dailyVerb
       ? `
         <div class="spotlight-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <span class="unit-badge">Irregular Verb Spotlight</span>
+          <div class="spotlight-top">
+            <span class="unit-badge">Verb Spotlight</span>
             <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${dailyVerb.base}, ${dailyVerb.past}, ${dailyVerb.participle}. ${dailyVerb.example}`)}">🔊 Listen</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
@@ -456,15 +456,11 @@
       </section>
 
       <section class="quick-finder-card">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-          <div>
-            <h2 style="margin:0;font-size:1.1rem">Quick Word &amp; V1 · V2 · V3 Finder</h2>
-            <p style="margin:2px 0 0;color:var(--text-muted);font-size:0.88rem">
-              Search any of ${WORD_BANK.length.toLocaleString()} words or ${VERBS_BANK.length.toLocaleString()} verbs right here:
-            </p>
-          </div>
-          <input id="homeQuickSearchInput" class="ref-search-input" type="search" value="${escapeHtml(homeQuickQuery)}" placeholder="Type any word or verb (e.g. went, achieve)..." />
-        </div>
+        <h2 style="margin:0;font-size:1.1rem">Quick Word &amp; V1 · V2 · V3 Finder</h2>
+        <p style="margin:2px 0 0;color:var(--text-muted);font-size:0.88rem">
+          Search any of ${WORD_BANK.length.toLocaleString()} words or ${VERBS_BANK.length.toLocaleString()} verbs right here:
+        </p>
+        <input id="homeQuickSearchInput" class="ref-search-input quick-finder-input" type="search" value="${escapeHtml(homeQuickQuery)}" placeholder="Type any word or verb (e.g. went, achieve)..." />
         <div id="homeQuickResults" class="quick-finder-results">${buildHomeQuickResults(homeQuickQuery)}</div>
       </section>
 
@@ -475,8 +471,8 @@
         </div>
         <div class="spotlight-grid">
           <div class="spotlight-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <span class="unit-badge lvl-${escapeHtml(dailyWord.level)}">Unit ${dailyWord.unitNumber} Word • ${escapeHtml(dailyWord.part)}</span>
+            <div class="spotlight-top">
+              <span class="unit-badge lvl-${escapeHtml(dailyWord.level)}">Unit ${dailyWord.unitNumber} • ${escapeHtml(dailyWord.part)}</span>
               <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${dailyWord.word}. ${dailyWord.example}`)}">🔊 Listen</button>
             </div>
             <div class="spotlight-word">${escapeHtml(dailyWord.word)}</div>
