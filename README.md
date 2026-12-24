@@ -1,6 +1,6 @@
 # Seang Book English (A1–C1)
 
-Open online anytime on your phone or computer: https://seangbookenglish.com/
+Open online anytime on your phone or computer: https://mengseang12.github.io/my-english-study/
 
 This project is made **only for you** to practice English by yourself — from **Beginner (A1)** all the way through **Elementary (A2)**, **Intermediate (B1)**, **Upper-Intermediate (B2)**, and **Advanced (C1)**.
 

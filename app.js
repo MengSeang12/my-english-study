@@ -82,6 +82,7 @@
   let activeSpeechResult = {};
   let verbSearchQuery = "";
   let homeQuickQuery = "";
+  let spotlightOffset = 0;
   let verbsBankState = { type: "all", sort: "common", letter: "all", query: "", limit: 250 };
   let wordBankState = { filter: "all", letter: "all", query: "", limit: 250 };
 
@@ -227,7 +228,7 @@
           : "Start your first lesson today";
     }
 
-    document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
+    document.querySelectorAll(".nav-item[data-view], .mobile-nav-btn[data-view]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.view === state.activeView);
     });
 
@@ -341,11 +342,26 @@
       .join("");
   }
 
+  function getDailySeed() {
+    const parts = getTodayKey().split("-").map(Number);
+    return (parts[0] * 372 + parts[1] * 31 + parts[2]) + spotlightOffset;
+  }
+
+  function getCompletedUnitsCount() {
+    const tabs = ["words", "grammar", "reading", "speaking", "quiz"];
+    return DATA.units.filter((u) => tabs.every((t) => getUnitTabDone(u.id, t))).length;
+  }
+
   function renderHome() {
     const unit = getCurrentUnit();
     const prog = getOverallProgress();
     const knownCount = Object.keys(state.knownWords).length;
+    const completedUnits = getCompletedUnitsCount();
     const filteredUnits = getLevelUnits();
+    const seed = getDailySeed();
+    const dailyWord = allWords[seed % allWords.length];
+    const irregVerbs = (DATA.reference && DATA.reference.irregularVerbs) || [];
+    const dailyVerb = irregVerbs.length ? irregVerbs[(seed * 3) % irregVerbs.length] : null;
 
     const checklistHtml = DATA.dailySteps
       .map((step) => {
@@ -371,9 +387,9 @@
           .map((t) => `<span class="mini-dot ${getUnitTabDone(u.id, t) ? "is-done" : ""}"></span>`)
           .join("");
         return `
-          <button type="button" class="unit-card" data-action="open-unit" data-unit-id="${escapeHtml(u.id)}">
+          <button type="button" class="unit-card lvl-${escapeHtml(u.level)}" data-action="open-unit" data-unit-id="${escapeHtml(u.id)}">
             <div class="unit-card-top">
-              <span class="unit-badge">Unit ${u.number} • ${escapeHtml(u.levelLabel)}</span>
+              <span class="unit-badge lvl-${escapeHtml(u.level)}">Unit ${u.number} • ${escapeHtml(u.levelLabel)}</span>
               <span class="unit-status ${isComplete ? "is-complete" : ""}">
                 ${isComplete ? "Completed ✓" : `${doneTabs} / 5 parts`}
               </span>
@@ -385,6 +401,23 @@
         `;
       })
       .join("");
+
+    const dailyVerbCard = dailyVerb
+      ? `
+        <div class="spotlight-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="unit-badge">Irregular Verb Spotlight</span>
+            <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${dailyVerb.base}, ${dailyVerb.past}, ${dailyVerb.participle}. ${dailyVerb.example}`)}">🔊 Listen</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
+            <span class="v-pill v1-pill">V1 ${escapeHtml(dailyVerb.base)}</span>
+            <span class="v-pill v2-pill">V2 ${escapeHtml(dailyVerb.past)}</span>
+            <span class="v-pill v3-pill">V3 ${escapeHtml(dailyVerb.participle)}</span>
+          </div>
+          <div style="font-size:0.94rem;color:var(--text-muted)">"${escapeHtml(dailyVerb.example)}"</div>
+        </div>
+      `
+      : "";
 
     return `
       <section class="hero-card">
@@ -403,6 +436,25 @@
         </div>
       </section>
 
+      <section class="stats-grid" aria-label="Your study stats">
+        <button type="button" class="stat-card stat-button stat-indigo" data-action="go-view" data-view="unit">
+          <div class="stat-value">${completedUnits} / ${DATA.units.length}</div>
+          <div class="stat-label">Units Completed</div>
+        </button>
+        <button type="button" class="stat-card stat-button stat-emerald" data-action="go-view" data-view="flashcards">
+          <div class="stat-value">${knownCount} / ${allWords.length}</div>
+          <div class="stat-label">Lesson Words Known</div>
+        </button>
+        <div class="stat-card stat-amber">
+          <div class="stat-value">${state.streakDays || 0} Day${state.streakDays === 1 ? "" : "s"}</div>
+          <div class="stat-label">Study Streak</div>
+        </div>
+        <button type="button" class="stat-card stat-button stat-sky" data-action="go-view" data-view="wordbank">
+          <div class="stat-value">${WORD_BANK.length.toLocaleString()}</div>
+          <div class="stat-label">Words + ${VERBS_BANK.length.toLocaleString()} Verbs</div>
+        </button>
+      </section>
+
       <section class="quick-finder-card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
           <div>
@@ -414,6 +466,25 @@
           <input id="homeQuickSearchInput" class="ref-search-input" type="search" value="${escapeHtml(homeQuickQuery)}" placeholder="Type any word or verb (e.g. went, achieve)..." />
         </div>
         <div id="homeQuickResults" class="quick-finder-results">${buildHomeQuickResults(homeQuickQuery)}</div>
+      </section>
+
+      <section class="card" style="margin-bottom:18px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+          <h2 style="margin:0;font-size:1.1rem">Today's Spotlight Practice</h2>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="shuffle-spotlight">🎲 Try Another</button>
+        </div>
+        <div class="spotlight-grid">
+          <div class="spotlight-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span class="unit-badge lvl-${escapeHtml(dailyWord.level)}">Unit ${dailyWord.unitNumber} Word • ${escapeHtml(dailyWord.part)}</span>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${dailyWord.word}. ${dailyWord.example}`)}">🔊 Listen</button>
+            </div>
+            <div class="spotlight-word">${escapeHtml(dailyWord.word)}</div>
+            <div style="font-size:0.94rem">${escapeHtml(dailyWord.meaning)}</div>
+            <div style="font-size:0.88rem;color:var(--text-muted)">"${escapeHtml(dailyWord.example)}"</div>
+          </div>
+          ${dailyVerbCard}
+        </div>
       </section>
 
       <div class="card">
@@ -491,7 +562,7 @@
       ${renderLevelPills()}
       <div class="unit-switcher" aria-label="Switch unit">${unitPills}</div>
       <div class="unit-banner">
-        <span class="unit-badge">Unit ${unit.number} • ${escapeHtml(unit.levelLabel)} • ~${unit.minutes} min</span>
+        <span class="unit-badge lvl-${escapeHtml(unit.level)}">Unit ${unit.number} • ${escapeHtml(unit.levelLabel)} • ~${unit.minutes} min</span>
         <h2>${escapeHtml(unit.title)}</h2>
         <p class="unit-goal"><strong>Goal:</strong> ${escapeHtml(unit.goal)}</p>
       </div>
@@ -779,6 +850,8 @@
       })
       .join("");
 
+    const isPerfect = answeredCount === unit.quiz.length && correctCount === unit.quiz.length;
+
     return `
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
@@ -792,6 +865,7 @@
             Try Quiz Again
           </button>
         </div>
+        ${isPerfect ? `<div class="quiz-perfect-banner">🎉 Perfect Score! ${correctCount} / ${unit.quiz.length} — Great job!</div>` : ""}
         ${qHtml}
       </div>
     `;
@@ -831,6 +905,8 @@
       )
     );
 
+    const pct = Math.round(((flashcardIndex + 1) / cards.length) * 100);
+
     return `
       <div class="flashcard-controls card">
         <div>
@@ -845,8 +921,11 @@
       </div>
 
       <div class="flashcard-stage">
-        <div class="flashcard-box" data-action="flip-card" role="button" tabindex="0" aria-label="Flashcard. Click to flip.">
-          <span class="unit-badge">Unit ${card.unitNumber} • ${escapeHtml(card.part)}</span>
+        <div class="flash-progress-wrap">
+          <div class="progress-track" style="background:var(--border)"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="flashcard-box ${flashcardFlipped ? "is-flipped" : ""}" data-action="flip-card" role="button" tabindex="0" aria-label="Flashcard. Click to flip.">
+          <span class="unit-badge lvl-${escapeHtml(card.level)}">Unit ${card.unitNumber} • ${escapeHtml(card.part)}</span>
           <div class="flashcard-word">${escapeHtml(card.word)}</div>
           ${
             flashcardFlipped
@@ -1424,7 +1503,7 @@
 
   // --- Event Listeners ---
   function attachEvents() {
-    document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
+    document.querySelectorAll(".nav-item[data-view], .mobile-nav-btn[data-view]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeView = btn.dataset.view;
         saveState();
@@ -1433,6 +1512,18 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
+
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      if (typeof window.addEventListener === "function") {
+        window.addEventListener("scroll", () => {
+          scrollTopBtn.hidden = (window.scrollY || 0) < 380;
+        });
+      }
+    }
 
     const menuBtn = document.getElementById("menuToggleBtn");
     const closeBtn = document.getElementById("closeSidebarBtn");
@@ -1482,6 +1573,9 @@
 
       if (action === "speak") {
         speakText(target.dataset.text || "");
+      } else if (action === "shuffle-spotlight") {
+        spotlightOffset += 1;
+        render();
       } else if (action === "select-level") {
         state.activeLevel = target.dataset.level;
         const visible = getLevelUnits();
