@@ -8,7 +8,7 @@ This project is made **only for you** to practice English by yourself — from *
 
 1. Open this folder on your computer:
    `G:\study\my-english-study`
-2. Double-click **`index.html`**.
+2. Double-click **`html/index.html`** (or the root **`index.html`**).
 3. It opens in your web browser (Chrome, Edge, or Firefox). No internet, login, or account is needed!
 
 ## What Is Inside
