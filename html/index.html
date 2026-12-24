@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seang Book English</title>
+  <title>Seang Book English — Today's Study</title>
   <meta name="description" content="Seang Book English — Personal English-only study book and interactive practice from Beginner (A1) to Advanced (C1)." />
   <meta name="theme-color" content="#4f46e5" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Segoe UI,Arial,sans-serif' font-size='30' font-weight='800'%3EAa%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="../css/styles.css?v=20261224" />
+  <link rel="stylesheet" href="../css/styles.css?v=20261224b" />
 </head>
-<body>
+<body data-page="home">
   <div class="app-shell">
     <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
@@ -37,38 +37,38 @@
       </div>
 
       <nav class="nav-list" aria-label="Main sections">
-        <button class="nav-item is-active" type="button" data-view="home">
+        <a class="nav-item is-active" href="index.html" data-view="home">
           <span class="nav-icon" aria-hidden="true">🏠</span>
           <span>Today's Study</span>
-        </button>
-        <button class="nav-item" type="button" data-view="unit">
+        </a>
+        <a class="nav-item" href="lessons.html" data-view="unit">
           <span class="nav-icon" aria-hidden="true">📘</span>
           <span>Lessons (Units 1–26)</span>
-        </button>
-        <button class="nav-item" type="button" data-view="flashcards">
+        </a>
+        <a class="nav-item" href="flashcards.html" data-view="flashcards">
           <span class="nav-icon" aria-hidden="true">🗂️</span>
           <span>Word Flashcards</span>
-        </button>
-        <button class="nav-item" type="button" data-view="reference">
+        </a>
+        <a class="nav-item" href="reference.html" data-view="reference">
           <span class="nav-icon" aria-hidden="true">📚</span>
           <span>Tenses &amp; Verbs Reference</span>
-        </button>
-        <button class="nav-item" type="button" data-view="verbs">
+        </a>
+        <a class="nav-item" href="verbs.html" data-view="verbs">
           <span class="nav-icon" aria-hidden="true">🔁</span>
           <span>V1 V2 V3 Verbs (6,458)</span>
-        </button>
-        <button class="nav-item" type="button" data-view="wordbank">
+        </a>
+        <a class="nav-item" href="words.html" data-view="wordbank">
           <span class="nav-icon" aria-hidden="true">🔤</span>
           <span>14,500+ Words</span>
-        </button>
-        <button class="nav-item" type="button" data-view="notebook">
+        </a>
+        <a class="nav-item" href="notebook.html" data-view="notebook">
           <span class="nav-icon" aria-hidden="true">✏️</span>
           <span>My Personal Notebook</span>
-        </button>
-        <button class="nav-item" type="button" data-view="book">
+        </a>
+        <a class="nav-item" href="book.html" data-view="book">
           <span class="nav-icon" aria-hidden="true">📖</span>
           <span>Study Book &amp; Print</span>
-        </button>
+        </a>
       </nav>
 
       <div class="sidebar-footer">
@@ -84,7 +84,7 @@
           <button id="menuToggleBtn" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
           <div>
             <h1 id="pageTitle" class="page-title">Today's Study</h1>
-            <p id="pageSubtitle" class="page-subtitle">English-only beginner study at your own pace</p>
+            <p id="pageSubtitle" class="page-subtitle">Seang Book English — English-only study from Beginner (A1) to Advanced (C1)</p>
           </div>
         </div>
 
@@ -117,39 +117,39 @@
   </div>
 
   <nav id="mobileBottomNav" class="mobile-bottom-nav no-print" aria-label="Quick mobile navigation">
-    <button class="mobile-nav-btn is-active" type="button" data-view="home">
+    <a class="mobile-nav-btn is-active" href="index.html" data-view="home">
       <span aria-hidden="true">🏠</span>
       <span>Home</span>
-    </button>
-    <button class="mobile-nav-btn" type="button" data-view="unit">
+    </a>
+    <a class="mobile-nav-btn" href="lessons.html" data-view="unit">
       <span aria-hidden="true">📘</span>
       <span>Lessons</span>
-    </button>
-    <button class="mobile-nav-btn" type="button" data-view="verbs">
+    </a>
+    <a class="mobile-nav-btn" href="verbs.html" data-view="verbs">
       <span aria-hidden="true">🔁</span>
       <span>V1·V2·V3</span>
-    </button>
-    <button class="mobile-nav-btn" type="button" data-view="wordbank">
+    </a>
+    <a class="mobile-nav-btn" href="words.html" data-view="wordbank">
       <span aria-hidden="true">🔤</span>
       <span>Words</span>
-    </button>
-    <button class="mobile-nav-btn" type="button" data-view="flashcards">
+    </a>
+    <a class="mobile-nav-btn" href="flashcards.html" data-view="flashcards">
       <span aria-hidden="true">🗂️</span>
       <span>Cards</span>
-    </button>
+    </a>
   </nav>
 
   <button id="scrollTopBtn" class="scroll-top-btn no-print" type="button" aria-label="Back to top" hidden>↑ Top</button>
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <script src="../js/lessons-part1.js?v=20261224"></script>
-  <script src="../js/lessons-part2.js?v=20261224"></script>
-  <script src="../js/lessons-part3.js?v=20261224"></script>
-  <script src="../js/reference-data.js?v=20261224"></script>
-  <script src="../js/verbs-data.js?v=20261224"></script>
-  <script src="../js/words-bank-data.js?v=20261224"></script>
-  <script src="../js/lessons.js?v=20261224"></script>
-  <script src="../js/app.js?v=20261224"></script>
+  <script src="../js/lessons-part1.js?v=20261224b"></script>
+  <script src="../js/lessons-part2.js?v=20261224b"></script>
+  <script src="../js/lessons-part3.js?v=20261224b"></script>
+  <script src="../js/reference-data.js?v=20261224b"></script>
+  <script src="../js/verbs-data.js?v=20261224b"></script>
+  <script src="../js/words-bank-data.js?v=20261224b"></script>
+  <script src="../js/lessons.js?v=20261224b"></script>
+  <script src="../js/app.js?v=20261224b"></script>
 </body>
 </html>

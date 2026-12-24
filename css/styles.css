@@ -325,6 +325,7 @@ code {
   font-size: 0.94rem;
   cursor: pointer;
   text-align: left;
+  text-decoration: none;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
 }
 
@@ -533,6 +534,7 @@ code {
   border: 1px solid transparent;
   font-weight: 600;
   font-size: 0.94rem;
+  text-decoration: none;
   cursor: pointer;
   transition: background 0.15s ease, transform 0.06s ease, border-color 0.15s ease;
 }
@@ -1566,6 +1568,8 @@ code {
   padding: 14px 16px;
   box-shadow: var(--shadow);
   text-align: left;
+  text-decoration: none;
+  color: var(--text);
 }
 
 .stat-card.stat-button {
@@ -1836,6 +1840,7 @@ code {
     font-weight: 600;
     padding: 5px 2px;
     border-radius: 10px;
+    text-decoration: none;
     cursor: pointer;
   }
 

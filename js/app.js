@@ -59,20 +59,62 @@
     };
   }
 
+  const PAGE_BY_VIEW = {
+    home: "index.html",
+    unit: "lessons.html",
+    flashcards: "flashcards.html",
+    reference: "reference.html",
+    verbs: "verbs.html",
+    wordbank: "words.html",
+    notebook: "notebook.html",
+    book: "book.html"
+  };
+
+  function getBodyPage() {
+    return (document.body && document.body.dataset && document.body.dataset.page) || "";
+  }
+
+  function navigateToView(viewName, extraQuery) {
+    const current = getBodyPage();
+    if (current && current !== viewName && PAGE_BY_VIEW[viewName] && window.location) {
+      window.location.href = PAGE_BY_VIEW[viewName] + (extraQuery || "");
+      return true;
+    }
+    return false;
+  }
+
   function loadState() {
     const defaults = createDefaultState();
+    let merged = defaults;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaults;
-      const parsed = JSON.parse(raw);
-      const merged = { ...defaults, ...parsed };
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        merged = { ...defaults, ...parsed };
+      }
       if (!merged.dailyChecklist || merged.dailyChecklist.date !== getTodayKey()) {
         merged.dailyChecklist = { date: getTodayKey(), done: {} };
       }
-      return merged;
     } catch (_) {
-      return defaults;
+      merged = defaults;
     }
+    const pageView = getBodyPage();
+    if (pageView && PAGE_BY_VIEW[pageView]) {
+      merged.activeView = pageView;
+    }
+    try {
+      if (window.location && window.location.search) {
+        const params = new URLSearchParams(window.location.search);
+        const unitParam = params.get("unit");
+        if (unitParam && DATA.units.some((u) => u.id === unitParam)) {
+          merged.activeUnitId = unitParam;
+          merged.activeUnitTab = "words";
+        }
+      }
+    } catch (_) {
+      // Ignore query parse failures in restricted environments.
+    }
+    return merged;
   }
 
   let state = loadState();
@@ -1500,12 +1542,20 @@
   // --- Event Listeners ---
   function attachEvents() {
     document.querySelectorAll(".nav-item[data-view], .mobile-nav-btn[data-view]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.activeView = btn.dataset.view;
-        saveState();
+      btn.addEventListener("click", (e) => {
+        const targetView = btn.dataset.view;
         setSidebarOpen(false);
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (btn.tagName === "A" && btn.getAttribute("href")) {
+          // Follow real HTML page navigation directly.
+          return;
+        }
+        e.preventDefault();
+        state.activeView = targetView;
+        saveState();
+        if (!navigateToView(targetView)) {
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       });
     });
 
@@ -1593,8 +1643,10 @@
         state.activeView = "unit";
         activeSpeechResult = {};
         saveState();
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (!navigateToView("unit", `?unit=${encodeURIComponent(state.activeUnitId)}`)) {
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       } else if (action === "select-unit") {
         state.activeUnitId = target.dataset.unitId;
         state.activeUnitTab = "words";
@@ -1735,10 +1787,13 @@
         URL.revokeObjectURL(url);
         showToast("Backup file downloaded.");
       } else if (action === "go-view") {
-        state.activeView = target.dataset.view;
+        const nextView = target.dataset.view;
+        state.activeView = nextView;
         saveState();
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (!navigateToView(nextView)) {
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       } else if (action === "print-book") {
         window.print();
       } else if (action === "verbs-type") {
