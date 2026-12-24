@@ -86,7 +86,15 @@
           </div>
         </div>
 
-        <div class="audio-toolbar" aria-label="Voice controls">
+        <div class="audio-toolbar" aria-label="Voice and theme controls">
+          <label class="voice-picker">
+            <span class="sr-only">Choose color theme</span>
+            <select id="themeSelect" title="Choose color theme">
+              <option value="ocean">🎨 Ocean Indigo</option>
+              <option value="dark">🌙 Midnight Dark</option>
+              <option value="warm">📖 Warm Paper</option>
+            </select>
+          </label>
           <label class="voice-picker">
             <span class="sr-only">Choose English voice</span>
             <select id="voiceSelect" title="Choose English voice">

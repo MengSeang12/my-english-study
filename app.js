@@ -15,14 +15,19 @@
   }
   const ALL_LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
 
+  const lessonWordByText = new Map();
   const allWords = DATA.units.flatMap((unit) =>
-    unit.words.map((w) => ({
-      ...w,
-      unitId: unit.id,
-      unitNumber: unit.number,
-      unitTitle: unit.title,
-      level: unit.level
-    }))
+    unit.words.map((w) => {
+      const item = {
+        ...w,
+        unitId: unit.id,
+        unitNumber: unit.number,
+        unitTitle: unit.title,
+        level: unit.level
+      };
+      if (!lessonWordByText.has(w.word.toLowerCase())) lessonWordByText.set(w.word.toLowerCase(), item);
+      return item;
+    })
   );
 
   function getTodayKey() {
@@ -37,6 +42,7 @@
     return {
       activeView: "home",
       activeLevel: "all",
+      theme: "ocean",
       activeUnitId: DATA.units[0].id,
       activeUnitTab: "words",
       speechRate: 1,
@@ -75,7 +81,8 @@
   let flashcardFlipped = false;
   let activeSpeechResult = {};
   let verbSearchQuery = "";
-  let verbsBankState = { type: "all", sort: "common", letter: "all", query: "", limit: 200 };
+  let homeQuickQuery = "";
+  let verbsBankState = { type: "all", sort: "common", letter: "all", query: "", limit: 250 };
   let wordBankState = { filter: "all", letter: "all", query: "", limit: 250 };
 
   function saveState() {
@@ -198,6 +205,12 @@
 
   // --- Rendering ---
   function updateChrome() {
+    if (document.documentElement) {
+      document.documentElement.setAttribute("data-theme", state.theme || "ocean");
+    }
+    const themeSelect = document.getElementById("themeSelect");
+    if (themeSelect) themeSelect.value = state.theme || "ocean";
+
     const prog = getOverallProgress();
     const fill = document.getElementById("sidebarProgressFill");
     const text = document.getElementById("sidebarProgressText");
@@ -266,6 +279,68 @@
     `;
   }
 
+  function buildHomeQuickResults(query) {
+    const q = (query || "").trim().toLowerCase();
+    if (!q) {
+      return `
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+          <button type="button" class="btn btn-soft btn-sm" data-action="go-view" data-view="verbs">🔁 Open All ${VERBS_BANK.length.toLocaleString()} V1 · V2 · V3 Verbs</button>
+          <button type="button" class="btn btn-soft btn-sm" data-action="go-view" data-view="wordbank">🔤 Open All ${WORD_BANK.length.toLocaleString()} Words Page</button>
+        </div>
+      `;
+    }
+
+    const matches = [];
+    const seen = new Set();
+
+    for (const v of VERBS_BANK) {
+      if (v[0].includes(q) || v[1].includes(q) || v[2].includes(q)) {
+        seen.add(v[0]);
+        matches.push({ word: v[0], verb: v, lesson: lessonWordByText.get(v[0]) || null });
+        if (matches.length >= 8) break;
+      }
+    }
+    if (matches.length < 8) {
+      for (let i = 0; i < WORD_BANK.length; i++) {
+        const w = WORD_BANK[i];
+        if (!seen.has(w) && w.includes(q)) {
+          seen.add(w);
+          matches.push({ word: w, verb: verbByBase.get(w) || null, lesson: lessonWordByText.get(w) || null, rank: i + 1 });
+          if (matches.length >= 8) break;
+        }
+      }
+    }
+
+    if (!matches.length) {
+      return `<p style="margin:8px 0 0;color:var(--text-muted)">No word or verb matched "${escapeHtml(query)}".</p>`;
+    }
+
+    return matches
+      .map((m) => {
+        const vHtml = m.verb
+          ? `<span class="v-pill v1-pill">V1 ${escapeHtml(m.verb[0])}</span> <span class="v-pill v2-pill">V2 ${escapeHtml(m.verb[1])}</span> <span class="v-pill v3-pill">V3 ${escapeHtml(m.verb[2])}</span>`
+          : "";
+        const meaningHtml = m.lesson
+          ? `<div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px">Unit ${m.lesson.unitNumber}: ${escapeHtml(m.lesson.meaning)}</div>`
+          : m.rank
+          ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-top:4px">Word rank #${m.rank}</div>`
+          : "";
+        return `
+          <div class="quick-result-item">
+            <div>
+              <strong>${escapeHtml(m.word)}</strong> ${vHtml}
+              ${meaningHtml}
+            </div>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(m.verb ? `${m.verb[0]}, ${m.verb[1]}, ${m.verb[2]}` : m.word)}">🔊</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="save-bank-word" data-word="${escapeHtml(m.word)}">+</button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
   function renderHome() {
     const unit = getCurrentUnit();
     const prog = getOverallProgress();
@@ -322,10 +397,23 @@
           </p>
         </div>
         <div>
-          <button type="button" class="btn btn-primary" data-action="open-unit" data-unit-id="${escapeHtml(unit.id)}">
+          <button type="button" class="btn btn-hero" data-action="open-unit" data-unit-id="${escapeHtml(unit.id)}">
             Continue Unit ${unit.number}: ${escapeHtml(unit.title)} →
           </button>
         </div>
+      </section>
+
+      <section class="quick-finder-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <h2 style="margin:0;font-size:1.1rem">Quick Word &amp; V1 · V2 · V3 Finder</h2>
+            <p style="margin:2px 0 0;color:var(--text-muted);font-size:0.88rem">
+              Search any of ${WORD_BANK.length.toLocaleString()} words or ${VERBS_BANK.length.toLocaleString()} verbs right here:
+            </p>
+          </div>
+          <input id="homeQuickSearchInput" class="ref-search-input" type="search" value="${escapeHtml(homeQuickQuery)}" placeholder="Type any word or verb (e.g. went, achieve)..." />
+        </div>
+        <div id="homeQuickResults" class="quick-finder-results">${buildHomeQuickResults(homeQuickQuery)}</div>
       </section>
 
       <div class="card">
@@ -988,7 +1076,8 @@
 
   function getFilteredVerbsBank() {
     const q = verbsBankState.query.trim().toLowerCase();
-    let list = VERBS_BANK.filter((v) => {
+    const sourceList = verbsBankState.type === "top100" ? VERBS_BANK.slice(0, 100) : VERBS_BANK;
+    let list = sourceList.filter((v) => {
       if (verbsBankState.type === "irregular" && v[4] !== 1) return false;
       if (verbsBankState.type === "regular" && v[4] !== 0) return false;
       if (verbsBankState.letter !== "all" && !v[0].startsWith(verbsBankState.letter)) return false;
@@ -1016,10 +1105,10 @@
               : '<span class="verb-tag-reg">Regular</span>';
             return `
               <tr>
-                <td><strong>${escapeHtml(v1)}</strong></td>
-                <td>${escapeHtml(v2)}</td>
-                <td>${escapeHtml(v3)}</td>
-                <td>${escapeHtml(ving)}</td>
+                <td><span class="v-pill v1-pill">${escapeHtml(v1)}</span></td>
+                <td><span class="v-pill v2-pill">${escapeHtml(v2)}</span></td>
+                <td><span class="v-pill v3-pill">${escapeHtml(v3)}</span></td>
+                <td><span class="v-pill ving-pill">${escapeHtml(ving)}</span></td>
                 <td>${tag}</td>
                 <td>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -1042,8 +1131,8 @@
               Showing <strong>${shown.length.toLocaleString()}</strong> of <strong>${list.length.toLocaleString()}</strong> matching verbs
             </span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-secondary btn-sm" data-action="more-verbs">+ Show 500 More</button>
-              <button type="button" class="btn btn-soft btn-sm" data-action="all-verbs">Show All ${list.length.toLocaleString()} on This Page</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="more-verbs">+ Show 1,000 More</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="all-verbs">Show All ${list.length.toLocaleString()} on This Page</button>
             </div>
           </div>
         `
@@ -1072,14 +1161,22 @@
           <div>
             <h2 style="margin:0">V1 · V2 · V3 English Verbs (${VERBS_BANK.length.toLocaleString()} Verbs)</h2>
             <p style="margin:4px 0 0;color:var(--text-muted)">
-              Search any verb in V1, V2, or V3, click 🔊 to hear it, or tap <strong>+</strong> to save to your notebook.
+              Color-coded V1 (Present), V2 (Past), V3 (Participle), and V-ing. Tap 🔊 to hear all forms!
             </p>
           </div>
           <input id="verbsSearchInput" class="ref-search-input" type="search" value="${escapeHtml(verbsBankState.query)}" placeholder="Search V1, V2, V3 (e.g. go, went, gone)..." />
         </div>
 
+        <div class="v-guide-grid">
+          <div class="v-guide-box"><span class="v-pill v1-pill">V1 Base</span><div style="margin-top:4px;color:var(--text-muted)">Today / Every day: <em>I <strong>go</strong></em></div></div>
+          <div class="v-guide-box"><span class="v-pill v2-pill">V2 Past</span><div style="margin-top:4px;color:var(--text-muted)">Yesterday: <em>I <strong>went</strong></em></div></div>
+          <div class="v-guide-box"><span class="v-pill v3-pill">V3 Participle</span><div style="margin-top:4px;color:var(--text-muted)">Have / Has: <em>I have <strong>gone</strong></em></div></div>
+          <div class="v-guide-box"><span class="v-pill ving-pill">V-ing</span><div style="margin-top:4px;color:var(--text-muted)">Right now: <em>I am <strong>going</strong></em></div></div>
+        </div>
+
         <div class="level-filter-bar" style="margin-top:14px;margin-bottom:0">
           <button type="button" class="level-pill ${verbsBankState.type === "all" ? "is-active" : ""}" data-action="verbs-type" data-type="all">All (${VERBS_BANK.length.toLocaleString()})</button>
+          <button type="button" class="level-pill ${verbsBankState.type === "top100" ? "is-active" : ""}" data-action="verbs-type" data-type="top100">Top 100 Essential</button>
           <button type="button" class="level-pill ${verbsBankState.type === "irregular" ? "is-active" : ""}" data-action="verbs-type" data-type="irregular">Irregular (${irregTotal})</button>
           <button type="button" class="level-pill ${verbsBankState.type === "regular" ? "is-active" : ""}" data-action="verbs-type" data-type="regular">Regular (${regTotal.toLocaleString()})</button>
           <button type="button" class="level-pill ${verbsBankState.sort === "common" ? "is-active" : ""}" data-action="verbs-sort" data-sort="common">Sort: Most Common</button>
@@ -1094,13 +1191,20 @@
 
   function getFilteredWordBank() {
     const q = wordBankState.query.trim().toLowerCase();
+    const maxRank =
+      wordBankState.filter === "top1000" ? 1000 : wordBankState.filter === "top5000" ? 5000 : WORD_BANK.length;
     const res = [];
-    for (let i = 0; i < WORD_BANK.length; i++) {
+    for (let i = 0; i < maxRank && i < WORD_BANK.length; i++) {
       const w = WORD_BANK[i];
       if (wordBankState.filter === "verbs" && !verbByBase.has(w)) continue;
       if (wordBankState.letter !== "all" && !w.startsWith(wordBankState.letter)) continue;
       if (q && !w.includes(q)) continue;
-      res.push({ rank: i + 1, word: w, verb: verbByBase.get(w) || null });
+      res.push({
+        rank: i + 1,
+        word: w,
+        verb: verbByBase.get(w) || null,
+        lesson: lessonWordByText.get(w) || null
+      });
     }
     return res;
   }
@@ -1111,14 +1215,25 @@
     const rowsHtml = shown.length
       ? shown
           .map((item) => {
-            const vBadge = item.verb
-              ? `<span class="${item.verb[4] ? "verb-tag-irreg" : "verb-tag-reg"}">V1/V2/V3: ${escapeHtml(item.verb[0])} · ${escapeHtml(item.verb[1])} · ${escapeHtml(item.verb[2])}</span>`
-              : `<span style="color:var(--text-muted);font-size:0.84rem">vocabulary</span>`;
+            const parts = [];
+            if (item.lesson) {
+              parts.push(`<span>${escapeHtml(item.lesson.meaning)}</span>`);
+            }
+            if (item.verb) {
+              parts.push(
+                `<span class="v-pill v1-pill">V1 ${escapeHtml(item.verb[0])}</span> ` +
+                  `<span class="v-pill v2-pill">V2 ${escapeHtml(item.verb[1])}</span> ` +
+                  `<span class="v-pill v3-pill">V3 ${escapeHtml(item.verb[2])}</span>`
+              );
+            }
+            if (!parts.length) {
+              parts.push(`<span style="color:var(--text-muted);font-size:0.84rem">common English word</span>`);
+            }
             return `
               <tr>
-                <td style="color:var(--text-muted);width:70px">#${item.rank}</td>
+                <td style="color:var(--text-muted);width:74px">#${item.rank}</td>
                 <td><strong style="font-size:1.03rem">${escapeHtml(item.word)}</strong></td>
-                <td>${vBadge}</td>
+                <td><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${parts.join("")}</div></td>
                 <td>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
                     <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(item.word)}">🔊</button>
@@ -1140,8 +1255,8 @@
               Showing <strong>${shown.length.toLocaleString()}</strong> of <strong>${list.length.toLocaleString()}</strong> words
             </span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-secondary btn-sm" data-action="more-wordbank">+ Show 500 More</button>
-              <button type="button" class="btn btn-soft btn-sm" data-action="all-wordbank">Show All ${list.length.toLocaleString()} on This Page</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="more-wordbank">+ Show 1,000 More</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="all-wordbank">Show All ${list.length.toLocaleString()} on This Page</button>
             </div>
           </div>
         `
@@ -1151,7 +1266,7 @@
       <div class="ref-table-wrap">
         <table class="ref-table">
           <thead>
-            <tr><th>Rank</th><th>Word</th><th>Verb Forms / Type</th><th>Audio / Save</th></tr>
+            <tr><th>Rank</th><th>Word</th><th>Meaning / V1 · V2 · V3 Forms</th><th>Audio / Save</th></tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
@@ -1167,14 +1282,16 @@
           <div>
             <h2 style="margin:0">${WORD_BANK.length.toLocaleString()} English Words in One Page</h2>
             <p style="margin:4px 0 0;color:var(--text-muted)">
-              Ordered from the most common everyday words first. Verbs also show V1 · V2 · V3!
+              Ordered from #1 most common words onward. Verbs show color-coded V1 · V2 · V3 forms!
             </p>
           </div>
           <input id="wordBankSearchInput" class="ref-search-input" type="search" value="${escapeHtml(wordBankState.query)}" placeholder="Search ${WORD_BANK.length.toLocaleString()} words..." />
         </div>
 
         <div class="level-filter-bar" style="margin-top:14px;margin-bottom:0">
-          <button type="button" class="level-pill ${wordBankState.filter === "all" ? "is-active" : ""}" data-action="wordbank-filter" data-filter="all">All Words (${WORD_BANK.length.toLocaleString()})</button>
+          <button type="button" class="level-pill ${wordBankState.filter === "all" ? "is-active" : ""}" data-action="wordbank-filter" data-filter="all">All (${WORD_BANK.length.toLocaleString()})</button>
+          <button type="button" class="level-pill ${wordBankState.filter === "top1000" ? "is-active" : ""}" data-action="wordbank-filter" data-filter="top1000">Top 1,000 Core</button>
+          <button type="button" class="level-pill ${wordBankState.filter === "top5000" ? "is-active" : ""}" data-action="wordbank-filter" data-filter="top5000">Top 5,000</button>
           <button type="button" class="level-pill ${wordBankState.filter === "verbs" ? "is-active" : ""}" data-action="wordbank-filter" data-filter="verbs">Verbs with V1/V2/V3</button>
         </div>
 
@@ -1342,6 +1459,16 @@
       voiceSelect.addEventListener("change", (e) => {
         state.voiceName = e.target.value;
         saveState();
+      });
+    }
+
+    const themeSelect = document.getElementById("themeSelect");
+    if (themeSelect) {
+      themeSelect.addEventListener("change", (e) => {
+        state.theme = e.target.value;
+        saveState();
+        updateChrome();
+        showToast("Theme updated!");
       });
     }
 
@@ -1537,7 +1664,7 @@
         verbsBankState.limit = 200;
         render();
       } else if (action === "more-verbs") {
-        verbsBankState.limit += 500;
+        verbsBankState.limit += 1000;
         const body = document.getElementById("verbsPageBody");
         if (body) body.innerHTML = buildVerbsBankBody();
       } else if (action === "all-verbs") {
@@ -1553,7 +1680,7 @@
         wordBankState.limit = 250;
         render();
       } else if (action === "more-wordbank") {
-        wordBankState.limit += 500;
+        wordBankState.limit += 1000;
         const body = document.getElementById("wordBankPageBody");
         if (body) body.innerHTML = buildWordBankBody();
       } else if (action === "all-wordbank") {
@@ -1586,9 +1713,13 @@
         verbSearchQuery = e.target.value;
         const tbody = document.getElementById("verbTableBody");
         if (tbody) tbody.innerHTML = buildIrregularVerbRows(verbSearchQuery);
+      } else if (e.target.id === "homeQuickSearchInput") {
+        homeQuickQuery = e.target.value;
+        const box = document.getElementById("homeQuickResults");
+        if (box) box.innerHTML = buildHomeQuickResults(homeQuickQuery);
       } else if (e.target.id === "verbsSearchInput") {
         verbsBankState.query = e.target.value;
-        verbsBankState.limit = 200;
+        verbsBankState.limit = 250;
         const body = document.getElementById("verbsPageBody");
         if (body) body.innerHTML = buildVerbsBankBody();
       } else if (e.target.id === "wordBankSearchInput") {
