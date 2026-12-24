@@ -42,7 +42,8 @@
     return {
       activeView: "home",
       activeLevel: "all",
-      theme: "ocean",
+      theme: "emerald",
+      themeVersion: 2,
       activeUnitId: DATA.units[0].id,
       activeUnitTab: "words",
       speechRate: 1,
@@ -91,6 +92,12 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         merged = { ...defaults, ...parsed };
+        if (!parsed.themeVersion || parsed.themeVersion < 2) {
+          if (!parsed.theme || parsed.theme === "ocean") {
+            merged.theme = "emerald";
+          }
+        }
+        merged.themeVersion = 2;
       }
       if (!merged.dailyChecklist || merged.dailyChecklist.date !== getTodayKey()) {
         merged.dailyChecklist = { date: getTodayKey(), done: {} };
@@ -158,6 +165,29 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function uiIcon(name, size = 15, extraClass = "") {
+    const cls = extraClass ? `ui-icon ${extraClass}` : "ui-icon";
+    const attr = `class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"`;
+    const paths = {
+      volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+      turtle: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',
+      search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+      sparkle: '<path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8Z"/>',
+      book: '<path d="M2 4.5h6.5A3.5 3.5 0 0 1 12 8v12a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4.5h-6.5A3.5 3.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5H22z"/>',
+      layers: '<rect width="16" height="12" x="4" y="8" rx="2"/><path d="M7 4h10"/>',
+      flame: '<path d="M12 3c.5 3.5-2.5 5-2.5 8a4.5 4.5 0 0 0 9 0c0-3-2-5.5-2-7.5-1.5 1-2.5 2-4.5-.5Z"/>',
+      database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+      repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+      shuffle: '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>',
+      mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+      upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+      award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>'
+    };
+    return `<svg ${attr}>${paths[name] || ""}</svg>`;
   }
 
   function showToast(message) {
@@ -249,10 +279,10 @@
   // --- Rendering ---
   function updateChrome() {
     if (document.documentElement) {
-      document.documentElement.setAttribute("data-theme", state.theme || "ocean");
+      document.documentElement.setAttribute("data-theme", state.theme || "emerald");
     }
     const themeSelect = document.getElementById("themeSelect");
-    if (themeSelect) themeSelect.value = state.theme || "ocean";
+    if (themeSelect) themeSelect.value = state.theme || "emerald";
 
     const prog = getOverallProgress();
     const fill = document.getElementById("sidebarProgressFill");
@@ -278,7 +308,9 @@
     if (speedBtn) {
       const isSlow = state.speechRate < 1;
       speedBtn.classList.toggle("is-slow", isSlow);
-      speedBtn.textContent = isSlow ? "🐢 Slow Speed (0.7x)" : "🔊 Normal Speed";
+      speedBtn.innerHTML = isSlow
+        ? `${uiIcon("turtle", 15)}<span>Slow Speed (0.7x)</span>`
+        : `${uiIcon("volume", 15)}<span>Normal Speed</span>`;
     }
 
     const titleEl = document.getElementById("pageTitle");
@@ -327,8 +359,8 @@
     if (!q) {
       return `
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
-          <button type="button" class="btn btn-soft btn-sm" data-action="go-view" data-view="verbs">🔁 Open All ${VERBS_BANK.length.toLocaleString()} V1 · V2 · V3 Verbs</button>
-          <button type="button" class="btn btn-soft btn-sm" data-action="go-view" data-view="wordbank">🔤 Open All ${WORD_BANK.length.toLocaleString()} Words Page</button>
+          <button type="button" class="btn btn-soft btn-sm" data-action="go-view" data-view="verbs">${uiIcon("repeat", 14)} Open All ${VERBS_BANK.length.toLocaleString()} V1 · V2 · V3 Verbs</button>
+          <button type="button" class="btn btn-soft btn-sm" data-action="go-view" data-view="wordbank">${uiIcon("sparkle", 14)} Open All ${WORD_BANK.length.toLocaleString()} Words Page</button>
         </div>
       `;
     }
@@ -375,8 +407,8 @@
               ${meaningHtml}
             </div>
             <div style="display:flex;gap:6px">
-              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(m.verb ? `${m.verb[0]}, ${m.verb[1]}, ${m.verb[2]}` : m.word)}">🔊</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-action="save-bank-word" data-word="${escapeHtml(m.word)}">+</button>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(m.verb ? `${m.verb[0]}, ${m.verb[1]}, ${m.verb[2]}` : m.word)}" aria-label="Listen">${uiIcon("volume", 14)}</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="save-bank-word" data-word="${escapeHtml(m.word)}" aria-label="Save to notebook">+</button>
             </div>
           </div>
         `;
@@ -449,7 +481,7 @@
         <div class="spotlight-card">
           <div class="spotlight-top">
             <span class="unit-badge">Verb Spotlight</span>
-            <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${dailyVerb.base}, ${dailyVerb.past}, ${dailyVerb.participle}. ${dailyVerb.example}`)}">🔊 Listen</button>
+            <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${dailyVerb.base}, ${dailyVerb.past}, ${dailyVerb.participle}. ${dailyVerb.example}`)}">${uiIcon("volume", 14)} Listen</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
             <span class="v-pill v1-pill">V1 ${escapeHtml(dailyVerb.base)}</span>
@@ -480,19 +512,31 @@
 
       <section class="stats-grid" aria-label="Your study stats">
         <button type="button" class="stat-card stat-button stat-indigo" data-action="go-view" data-view="unit">
-          <div class="stat-value">${completedUnits} / ${DATA.units.length}</div>
+          <div class="stat-head">
+            <div class="stat-value">${completedUnits} / ${DATA.units.length}</div>
+            <span class="stat-icon">${uiIcon("book", 16)}</span>
+          </div>
           <div class="stat-label">Units Completed</div>
         </button>
         <button type="button" class="stat-card stat-button stat-emerald" data-action="go-view" data-view="flashcards">
-          <div class="stat-value">${knownCount} / ${allWords.length}</div>
+          <div class="stat-head">
+            <div class="stat-value">${knownCount} / ${allWords.length}</div>
+            <span class="stat-icon">${uiIcon("layers", 16)}</span>
+          </div>
           <div class="stat-label">Lesson Words Known</div>
         </button>
         <div class="stat-card stat-amber">
-          <div class="stat-value">${state.streakDays || 0} Day${state.streakDays === 1 ? "" : "s"}</div>
+          <div class="stat-head">
+            <div class="stat-value">${state.streakDays || 0} Day${state.streakDays === 1 ? "" : "s"}</div>
+            <span class="stat-icon">${uiIcon("flame", 16)}</span>
+          </div>
           <div class="stat-label">Study Streak</div>
         </div>
         <button type="button" class="stat-card stat-button stat-sky" data-action="go-view" data-view="wordbank">
-          <div class="stat-value">${WORD_BANK.length.toLocaleString()}</div>
+          <div class="stat-head">
+            <div class="stat-value">${WORD_BANK.length.toLocaleString()}</div>
+            <span class="stat-icon">${uiIcon("database", 16)}</span>
+          </div>
           <div class="stat-label">Words + ${VERBS_BANK.length.toLocaleString()} Verbs</div>
         </button>
       </section>
@@ -502,20 +546,23 @@
         <p style="margin:2px 0 0;color:var(--text-muted);font-size:0.88rem">
           Search any of ${WORD_BANK.length.toLocaleString()} words or ${VERBS_BANK.length.toLocaleString()} verbs right here:
         </p>
-        <input id="homeQuickSearchInput" class="ref-search-input quick-finder-input" type="search" value="${escapeHtml(homeQuickQuery)}" placeholder="Type any word or verb (e.g. went, achieve)..." />
+        <div class="search-field is-wide">
+          ${uiIcon("search", 16, "search-field-icon")}
+          <input id="homeQuickSearchInput" class="ref-search-input quick-finder-input" type="search" value="${escapeHtml(homeQuickQuery)}" placeholder="Type any word or verb (e.g. went, achieve)..." />
+        </div>
         <div id="homeQuickResults" class="quick-finder-results">${buildHomeQuickResults(homeQuickQuery)}</div>
       </section>
 
-      <section class="card" style="margin-bottom:18px">
+      <section class="card" style="margin-bottom:20px">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
           <h2 style="margin:0;font-size:1.1rem">Today's Spotlight Practice</h2>
-          <button type="button" class="btn btn-secondary btn-sm" data-action="shuffle-spotlight">🎲 Try Another</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="shuffle-spotlight">${uiIcon("shuffle", 14)} Try Another</button>
         </div>
         <div class="spotlight-grid">
           <div class="spotlight-card">
             <div class="spotlight-top">
               <span class="unit-badge lvl-${escapeHtml(dailyWord.level)}">Unit ${dailyWord.unitNumber} • ${escapeHtml(dailyWord.part)}</span>
-              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${dailyWord.word}. ${dailyWord.example}`)}">🔊 Listen</button>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${dailyWord.word}. ${dailyWord.example}`)}">${uiIcon("volume", 14)} Listen</button>
             </div>
             <div class="spotlight-word">${escapeHtml(dailyWord.word)}</div>
             <div style="font-size:0.94rem">${escapeHtml(dailyWord.meaning)}</div>
@@ -533,7 +580,7 @@
 
       <h2 class="section-heading">
         <span>All ${DATA.units.length} Units (Beginner A1 to Advanced C1)</span>
-        <button type="button" class="btn btn-secondary btn-sm" data-action="go-view" data-view="book">📖 Open Full Book View</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="go-view" data-view="book">${uiIcon("book", 14)} Open Full Book View</button>
       </h2>
       ${renderLevelPills()}
       <div class="units-grid">${unitsHtml}</div>
@@ -626,7 +673,7 @@
       .map(
         (item) => `
         <button type="button" class="pad-btn" data-action="speak" data-text="${escapeHtml(item.speakText)}">
-          <span class="pad-btn-label">🔊 ${escapeHtml(item.label)}</span>
+          <span class="pad-btn-label">${uiIcon("volume", 13)} ${escapeHtml(item.label)}</span>
           <span class="pad-btn-sub">${escapeHtml(item.sub)}</span>
         </button>
       `
@@ -653,12 +700,12 @@
                 <span class="word-main">${escapeHtml(w.word)}</span>
                 <span class="word-part">${escapeHtml(w.part)}</span>
               </div>
-              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(w.word)}">🔊 Word</button>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(w.word)}">${uiIcon("volume", 13)} Word</button>
             </div>
             <div class="word-meaning">${escapeHtml(w.meaning)}</div>
             <div class="word-example-box">
               <span>${escapeHtml(w.example)}</span>
-              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(w.example)}">🔊</button>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(w.example)}" aria-label="Listen to example">${uiIcon("volume", 13)}</button>
             </div>
             <div class="word-tip"><strong>Tip:</strong> ${escapeHtml(w.tip)}</div>
             <div class="word-actions">
@@ -686,7 +733,7 @@
             (ex) => `
             <li class="example-row">
               <span>${escapeHtml(ex)}</span>
-              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(ex)}">🔊 Listen</button>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(ex)}">${uiIcon("volume", 13)} Listen</button>
             </li>
           `
           )
@@ -735,7 +782,7 @@
         (line) => `
         <div class="story-line">
           <p>${escapeHtml(line)}</p>
-          <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(line)}">🔊</button>
+          <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(line)}" aria-label="Listen to line">${uiIcon("volume", 13)}</button>
         </div>
       `
       )
@@ -774,7 +821,7 @@
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
           <h2 style="margin:0">${escapeHtml(r.title)}</h2>
           <button type="button" class="btn btn-soft btn-sm" data-action="speak" data-text="${escapeHtml(fullStory)}">
-            🔊 Listen to Full Story
+            ${uiIcon("volume", 14)} Listen to Full Story
           </button>
         </div>
         <div class="story-paper">${linesHtml}</div>
@@ -797,7 +844,7 @@
             <span class="speaker-tag">${escapeHtml(d.speaker)}</span>
             <div class="dialogue-text">${escapeHtml(d.line)}</div>
           </div>
-          <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(d.line)}">🔊 Listen</button>
+          <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(d.line)}">${uiIcon("volume", 13)} Listen</button>
         </div>
       `
       )
@@ -813,10 +860,10 @@
               <div style="font-size:1.05rem;margin-top:4px">${escapeHtml(prompt)}</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(prompt.replace(/________/g, "..."))}">🔊 Hear Pattern</button>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(prompt.replace(/________/g, "..."))}">${uiIcon("volume", 13)} Hear Pattern</button>
               ${
                 hasSpeechRec
-                  ? `<button type="button" class="btn btn-secondary btn-sm" data-action="check-speech" data-prompt-idx="${idx}">🎤 Test Microphone</button>`
+                  ? `<button type="button" class="btn btn-secondary btn-sm" data-action="check-speech" data-prompt-idx="${idx}">${uiIcon("mic", 14)} Test Microphone</button>`
                   : ""
               }
             </div>
@@ -834,7 +881,7 @@
             <p style="margin:4px 0 0;color:var(--text-muted)">${escapeHtml(sp.scene)}</p>
           </div>
           <button type="button" class="btn btn-soft btn-sm" data-action="speak" data-text="${escapeHtml(fullDialogue)}">
-            🔊 Listen to Whole Conversation
+            ${uiIcon("volume", 14)} Listen to Whole Conversation
           </button>
         </div>
 
@@ -903,7 +950,7 @@
             Try Quiz Again
           </button>
         </div>
-        ${isPerfect ? `<div class="quiz-perfect-banner">🎉 Perfect Score! ${correctCount} / ${unit.quiz.length} — Great job!</div>` : ""}
+        ${isPerfect ? `<div class="quiz-perfect-banner">${uiIcon("award", 16)} Perfect Score! ${correctCount} / ${unit.quiz.length} — Great job!</div>` : ""}
         ${qHtml}
       </div>
     `;
@@ -979,7 +1026,7 @@
         <div class="flashcard-actions">
           <button type="button" class="btn btn-secondary" data-action="prev-card">← Previous</button>
           <button type="button" class="btn btn-soft" data-action="speak" data-text="${escapeHtml(flashcardFlipped ? `${card.word}. ${card.example}` : card.word)}">
-            🔊 Listen
+            ${uiIcon("volume", 15)} Listen
           </button>
           <button type="button" class="btn btn-secondary" data-action="mark-review" data-word-id="${escapeHtml(card.id)}">
             Study Again Later
@@ -1006,7 +1053,7 @@
                 ${n.example ? `<div style="margin-top:6px;font-style:italic">"${escapeHtml(n.example)}"</div>` : ""}
               </div>
               <div style="display:flex;align-items:flex-start;gap:8px">
-                <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(n.example ? `${n.text}. ${n.example}` : n.text)}">🔊 Listen</button>
+                <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(n.example ? `${n.text}. ${n.example}` : n.text)}">${uiIcon("volume", 13)} Listen</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-action="delete-note" data-note-id="${escapeHtml(n.id)}">Delete</button>
               </div>
             </div>
@@ -1043,9 +1090,9 @@
           <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
             <button type="submit" class="btn btn-primary">Save to My Notebook</button>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-secondary btn-sm" data-action="export-data">⬇ Save Backup File</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="export-data">${uiIcon("download", 14)} Save Backup File</button>
               <label class="btn btn-secondary btn-sm" style="cursor:pointer">
-                ⬆ Load Backup
+                ${uiIcon("upload", 14)} Load Backup
                 <input id="importFileInput" type="file" accept=".json,application/json" style="display:none" />
               </label>
             </div>
@@ -1084,7 +1131,7 @@
           <td>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
               <span>${escapeHtml(v.example)}</span>
-              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${v.base}, ${v.past}, ${v.participle}. ${v.example}`)}">🔊</button>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(`${v.base}, ${v.past}, ${v.participle}. ${v.example}`)}" aria-label="Listen">${uiIcon("volume", 13)}</button>
             </div>
           </td>
         </tr>
@@ -1108,7 +1155,7 @@
           <td>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
               <span>${escapeHtml(t.example)}</span>
-              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(t.example)}">🔊</button>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(t.example)}" aria-label="Listen">${uiIcon("volume", 13)}</button>
             </div>
           </td>
         </tr>
@@ -1125,7 +1172,7 @@
           <td>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
               <span>${escapeHtml(qw.example)}</span>
-              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(qw.example)}">🔊</button>
+              <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(qw.example)}" aria-label="Listen">${uiIcon("volume", 13)}</button>
             </div>
           </td>
         </tr>
@@ -1153,7 +1200,10 @@
             <h2 style="margin:0">2. ${(ref.irregularVerbs || []).length} Essential Irregular Verbs</h2>
             <p style="margin:4px 0 0;color:var(--text-muted)">Type a verb to search, or click Listen to hear all three forms.</p>
           </div>
-          <input id="verbSearchInput" class="ref-search-input" type="search" value="${escapeHtml(verbSearchQuery)}" placeholder="Search verb (e.g. go, went, write)..." />
+          <div class="search-field">
+            ${uiIcon("search", 16, "search-field-icon")}
+            <input id="verbSearchInput" class="ref-search-input" type="search" value="${escapeHtml(verbSearchQuery)}" placeholder="Search verb (e.g. go, went, write)..." />
+          </div>
         </div>
         <div class="ref-table-wrap">
           <table class="ref-table">
@@ -1229,8 +1279,8 @@
                 <td>${tag}</td>
                 <td>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(speakLine)}">🔊</button>
-                    <button type="button" class="btn btn-secondary btn-sm" data-action="save-bank-word" data-word="${escapeHtml(v1)}">+</button>
+                    <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(speakLine)}" aria-label="Listen">${uiIcon("volume", 13)}</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="save-bank-word" data-word="${escapeHtml(v1)}" aria-label="Save">+</button>
                   </div>
                 </td>
               </tr>
@@ -1278,10 +1328,13 @@
           <div>
             <h2 style="margin:0">V1 · V2 · V3 English Verbs (${VERBS_BANK.length.toLocaleString()} Verbs)</h2>
             <p style="margin:4px 0 0;color:var(--text-muted)">
-              Color-coded V1 (Present), V2 (Past), V3 (Participle), and V-ing. Tap 🔊 to hear all forms!
+              Color-coded V1 (Present), V2 (Past), V3 (Participle), and V-ing. Tap the sound button to hear all forms!
             </p>
           </div>
-          <input id="verbsSearchInput" class="ref-search-input" type="search" value="${escapeHtml(verbsBankState.query)}" placeholder="Search V1, V2, V3 (e.g. go, went, gone)..." />
+          <div class="search-field">
+            ${uiIcon("search", 16, "search-field-icon")}
+            <input id="verbsSearchInput" class="ref-search-input" type="search" value="${escapeHtml(verbsBankState.query)}" placeholder="Search V1, V2, V3 (e.g. go, went, gone)..." />
+          </div>
         </div>
 
         <div class="v-guide-grid">
@@ -1353,8 +1406,8 @@
                 <td><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${parts.join("")}</div></td>
                 <td>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(item.word)}">🔊</button>
-                    <button type="button" class="btn btn-secondary btn-sm" data-action="save-bank-word" data-word="${escapeHtml(item.word)}">+</button>
+                    <button type="button" class="listen-btn" data-action="speak" data-text="${escapeHtml(item.word)}" aria-label="Listen">${uiIcon("volume", 13)}</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="save-bank-word" data-word="${escapeHtml(item.word)}" aria-label="Save">+</button>
                   </div>
                 </td>
               </tr>
@@ -1402,7 +1455,10 @@
               Ordered from #1 most common words onward. Verbs show color-coded V1 · V2 · V3 forms!
             </p>
           </div>
-          <input id="wordBankSearchInput" class="ref-search-input" type="search" value="${escapeHtml(wordBankState.query)}" placeholder="Search ${WORD_BANK.length.toLocaleString()} words..." />
+          <div class="search-field">
+            ${uiIcon("search", 16, "search-field-icon")}
+            <input id="wordBankSearchInput" class="ref-search-input" type="search" value="${escapeHtml(wordBankState.query)}" placeholder="Search ${WORD_BANK.length.toLocaleString()} words..." />
+          </div>
         </div>
 
         <div class="level-filter-bar" style="margin-top:14px;margin-bottom:0">
@@ -1483,7 +1539,7 @@
             Filter by level or read every unit cleanly, then click Print to save a PDF book.
           </p>
         </div>
-        <button type="button" class="btn btn-primary" data-action="print-book">🖨️ Print / Save as PDF Book</button>
+        <button type="button" class="btn btn-primary" data-action="print-book">${uiIcon("printer", 15)} Print / Save as PDF Book</button>
       </div>
       <div class="no-print">${renderLevelPills()}</div>
       ${chaptersHtml}
